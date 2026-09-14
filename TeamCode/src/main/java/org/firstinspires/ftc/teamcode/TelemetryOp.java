@@ -11,6 +11,7 @@ public class TelemetryOp extends LinearOpMode {
     DcMotor backLeftDrive;
     DcMotor backRightDrive;
     DcMotor frontRightDrive;
+    DcMotor intakeMotor;
 
     @Override
     public void runOpMode() {
@@ -19,6 +20,7 @@ public class TelemetryOp extends LinearOpMode {
         backLeftDrive = hardwareMap.get(DcMotor.class, "backLeftDrive");
         backRightDrive = hardwareMap.get(DcMotor.class, "backRightDrive");
         frontRightDrive = hardwareMap.get(DcMotor.class, "frontRightDrive");
+        intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
 
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
@@ -27,15 +29,18 @@ public class TelemetryOp extends LinearOpMode {
 
         //Initiate threads
         Thread driveThread = new Thread(new DriveThread());
+        Thread intakeThread = new Thread(new IntakeThread());
 
         waitForStart();
         driveThread.start();
+        intakeThread.start();
 
         while (opModeIsActive()) {
 
         }
 
         driveThread.interrupt();
+        intakeThread.interrupt();
     }
 
     private class DriveThread implements Runnable {
@@ -71,6 +76,16 @@ public class TelemetryOp extends LinearOpMode {
                     frontRightDrive.setPower(y + x + r);
                     backLeftDrive.setPower(y + x - r);
                     backRightDrive.setPower(y - x + r);
+            }
+        }
+    }
+
+    public class IntakeThread implements Runnable {
+        public IntakeThread() {}
+
+        public void run() {
+            while (!isStopRequested()) {
+                intakeMotor.setPower(gamepad1.right_trigger);
             }
         }
     }
