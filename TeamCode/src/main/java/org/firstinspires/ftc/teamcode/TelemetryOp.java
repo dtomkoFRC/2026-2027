@@ -7,36 +7,56 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 @TeleOp(name = "TelemetryOp", group = "Linear OpMode")
 public class TelemetryOp extends LinearOpMode {
 
+    //Motor declarations
     DcMotor frontLeftDrive;
     DcMotor backLeftDrive;
     DcMotor backRightDrive;
     DcMotor frontRightDrive;
     DcMotor intakeMotor;
 
+    //Sensor declarations
+    GoBildaPinpointDriver pinpoint;
+
     @Override
     public void runOpMode() {
 
+        //Motor initializations
         frontLeftDrive = hardwareMap.get(DcMotor.class, "frontLeftDrive");
         backLeftDrive = hardwareMap.get(DcMotor.class, "backLeftDrive");
         backRightDrive = hardwareMap.get(DcMotor.class, "backRightDrive");
         frontRightDrive = hardwareMap.get(DcMotor.class, "frontRightDrive");
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
 
+        //Sensor initializations
+        pinpoint = hardwareMap.get(GoBildaPinpointDriver.class, "pinpoint");
+
+        //Motor configurations
         frontLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         frontRightDrive.setDirection(DcMotor.Direction.FORWARD);
         backLeftDrive.setDirection(DcMotor.Direction.REVERSE);
         backRightDrive.setDirection(DcMotor.Direction.FORWARD);
 
-        //Initiate threads
+        //Initialize threads
         Thread driveThread = new Thread(new DriveThread());
         Thread intakeThread = new Thread(new IntakeThread());
+
+        pinpoint.setOffsets(0, 0);
+        pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
 
         waitForStart();
         driveThread.start();
         intakeThread.start();
 
+        pinpoint.resetPosAndIMU();
+
         while (opModeIsActive()) {
 
+            pinpoint.update();
+
+            telemetry.addData("X_DEADWHEEL", pinpoint.getEncoderX());
+            telemetry.addData("Y_DEADWHEEL", pinpoint.getEncoderY());
+            telemetry.update();
         }
 
         driveThread.interrupt();
