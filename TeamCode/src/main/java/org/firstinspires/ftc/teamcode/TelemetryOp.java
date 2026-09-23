@@ -1,11 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.pedropathing.follower.Follower;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import org.firstinspires.ftc.teamcode.pedro.Constants;
+
 @TeleOp(name = "TelemetryOp", group = "Linear OpMode")
-public class TelemetryOp extends LinearOpMode {
+public class TelemetryOp extends OpMode {
 
     //Motor declarations
     DcMotor frontLeftDrive;
@@ -17,8 +20,14 @@ public class TelemetryOp extends LinearOpMode {
     //Sensor declarations
     GoBildaPinpointDriver pinpoint;
 
+    //Initialize threads
+    Thread driveThread = new Thread(new DriveThread());
+    Thread intakeThread = new Thread(new IntakeThread());
+
+    private Follower follower;
+
     @Override
-    public void runOpMode() {
+    public void init() {
 
         //Motor initializations
         frontLeftDrive = hardwareMap.get(DcMotor.class, "frontLeftDrive");
@@ -36,29 +45,33 @@ public class TelemetryOp extends LinearOpMode {
         backLeftDrive.setDirection(DcMotor.Direction.FORWARD);
         backRightDrive.setDirection(DcMotor.Direction.REVERSE);
 
-        //Initialize threads
-        Thread driveThread = new Thread(new DriveThread());
-        Thread intakeThread = new Thread(new IntakeThread());
-
         pinpoint.setOffsets(0, 0);
         pinpoint.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         pinpoint.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD, GoBildaPinpointDriver.EncoderDirection.FORWARD);
 
-        waitForStart();
+        follower = Constants.create(hardwareMap);
+    }
+
+    @Override
+    public void start() {
         driveThread.start();
         intakeThread.start();
 
         pinpoint.resetPosAndIMU();
+    }
 
-        while (opModeIsActive()) {
+    @Override
+    public void loop() {
 
-            pinpoint.update();
+        pinpoint.update();
 
-            telemetry.addData("X_DEADWHEEL", pinpoint.getEncoderX());
-            telemetry.addData("Y_DEADWHEEL", pinpoint.getEncoderY());
-            telemetry.update();
-        }
+        telemetry.addData("X_DEADWHEEL", pinpoint.getEncoderX());
+        telemetry.addData("Y_DEADWHEEL", pinpoint.getEncoderY());
+        telemetry.update();
+    }
 
+    @Override
+    public void stop() {
         driveThread.interrupt();
         intakeThread.interrupt();
     }
@@ -77,7 +90,7 @@ public class TelemetryOp extends LinearOpMode {
 
         public void run() {
 
-            while (!isStopRequested()) {
+            while (true) {
                     x = gamepad1.left_stick_x;
                     y = gamepad1.left_stick_y;
                     r = gamepad1.right_stick_x;
@@ -104,7 +117,7 @@ public class TelemetryOp extends LinearOpMode {
         public IntakeThread() {}
 
         public void run() {
-            while (!isStopRequested()) {
+            while (true) {
                 intakeMotor.setPower(gamepad1.right_trigger);
             }
         }
