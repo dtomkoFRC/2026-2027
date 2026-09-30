@@ -17,19 +17,30 @@ public class TelemetryOpPedro extends OpMode {
     //Variable declarations
     private Follower follower;
 
+    //Thread declarations
+    private Thread intakeThread;
+    private Thread outtakeThread;
+
     @Override
     public void init() {
         intakeMotor = hardwareMap.get(DcMotor.class,"intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         follower = Constants.create(hardwareMap);
+
+        //Initialize threads
+        intakeThread = new Thread(new Threads.IntakeThread(intakeMotor, gamepad1));
+        outtakeThread = new Thread(new Threads.OuttakeThread(outtakeMotor, gamepad1));
+    }
+
+    @Override
+    public void start() {
+        intakeThread.start();
+        outtakeThread.start();
     }
 
     @Override
     public void loop() {
         follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
         follower.update();
-
-        intakeMotor.setPower(gamepad1.left_trigger);
-        outtakeMotor.setPower(-gamepad1.right_trigger); // Andrew set this to negative to spin correct direction during testing
     }
 }
