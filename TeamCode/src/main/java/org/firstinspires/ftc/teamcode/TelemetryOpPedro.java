@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name = "telemetryOpPedro", group = "OpMode")
+@TeleOp(name = "TelemetryOpPedro", group = "OpMode")
 public class TelemetryOpPedro extends OpMode {
 
     //Motor declarations
