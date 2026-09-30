@@ -30,6 +30,6 @@ public class TelemetryOpPedro extends OpMode {
         follower.update();
 
         intakeMotor.setPower(gamepad1.left_trigger);
-        outtakeMotor.setPower(gamepad1.right_trigger);
+        outtakeMotor.setPower(-gamepad1.right_trigger); // Andrew set this to negative to spin correct direction during testing
     }
 }
