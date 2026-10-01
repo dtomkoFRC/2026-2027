@@ -2,9 +2,14 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.api.Paths.curve;
 import static com.pedropathing.api.Paths.line;
+import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.ivy.Command;
+import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
@@ -32,19 +37,30 @@ public class AutoTemplate extends OpMode {
         return curve(park, controlPose, park2).linear(park, park2);
     }
 
+    //Ivy commands
+    private Command autoRoutine() {
+        return sequential(
+                follow(follower, park()),
+                follow(follower, park2())
+        );
+    }
+
     @Override
     public void init() {
+        Scheduler.reset();
         follower = Constants.create(hardwareMap);
         follower.setPose(startPose);
+        follower.update();
     }
 
     @Override
     public void start() {
-
+        schedule(autoRoutine());
     }
 
     @Override
     public void loop() {
-
+        follower.update();
+        Scheduler.execute();
     }
 }

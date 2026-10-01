@@ -5,6 +5,7 @@ import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
@@ -15,6 +16,7 @@ public class TelemetryOpPedro extends OpMode {
     //Motor declarations
     DcMotor intakeMotor;
     DcMotor outtakeMotor;
+    CRServo leftFlowerServo;
 
     //Variable declarations
     private Follower follower;
@@ -31,10 +33,11 @@ public class TelemetryOpPedro extends OpMode {
     public void init() {
         intakeMotor = hardwareMap.get(DcMotor.class,"intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
+        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlowerServo");
         follower = Constants.create(hardwareMap);
 
         //Initialize threads
-        intakeThread = new Thread(new Threads.IntakeThread(intakeMotor, gamepad1));
+        intakeThread = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo, gamepad1));
         outtakeThread = new Thread(new Threads.OuttakeThread(outtakeMotor, gamepad1));
     }
 
