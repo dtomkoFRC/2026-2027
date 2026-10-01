@@ -18,6 +18,9 @@ public class TelemetryOpPedro extends OpMode {
 
     //Variable declarations
     private Follower follower;
+    private Pose currentPose;
+
+    //Constant declarations
     private final Pose testPose = new Pose(144, 0, Math.toRadians(90));
 
     //Thread declarations
@@ -45,12 +48,19 @@ public class TelemetryOpPedro extends OpMode {
 
     @Override
     public void loop() {
-        if (gamepad1.start) {
+        if (gamepad1.startWasPressed()) {
             follower.setPose(testPose);
         }
 
         ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
         follower.update();
+
+        currentPose = follower.pose();
+
+        telemetry.addData("X", currentPose.x());
+        telemetry.addData("Y", currentPose.y());
+        telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
+
     }
 
 
