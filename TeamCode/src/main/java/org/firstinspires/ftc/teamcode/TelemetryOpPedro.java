@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
+import com.pedropathing.math.Pose;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -17,6 +18,7 @@ public class TelemetryOpPedro extends OpMode {
 
     //Variable declarations
     private Follower follower;
+    private final Pose testPose = new Pose(144, 0, Math.toRadians(90));
 
     //Thread declarations
     private Thread intakeThread;
@@ -35,16 +37,20 @@ public class TelemetryOpPedro extends OpMode {
 
     @Override
     public void start() {
+        follower.setPose(testPose);
+
         intakeThread.start();
         outtakeThread.start();
     }
 
     @Override
     public void loop() {
+        if (gamepad1.start) {
+            follower.setPose(testPose);
+        }
+
         ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
         follower.update();
-
-
     }
 
 
