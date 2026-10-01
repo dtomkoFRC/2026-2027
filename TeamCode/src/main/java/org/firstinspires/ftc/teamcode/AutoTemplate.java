@@ -1,10 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
+import static com.pedropathing.api.Paths.curve;
+import static com.pedropathing.api.Paths.line;
+
 import com.pedropathing.api.PoseFactory;
 import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
-
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
@@ -13,9 +17,25 @@ public class AutoTemplate extends OpMode {
     private Follower follower;
     private final PoseFactory p = PoseFactory.degrees();
 
+    //Poses
+    private final Pose startPose = p.of(72,0, 90);
+    private final Pose park = p.of(131, 25, 270);
+    private final Pose controlPose = p.of(0, 0, 0); //TODO
+    private final Pose park2 = p.of(0, 0, 0); //TODO
+
+    //Paths
+    private Path park() {
+        return line(startPose, park).linear(startPose, park);
+    }
+
+    private Path park2() {
+        return curve(park, controlPose, park2).linear(park, park2);
+    }
+
     @Override
     public void init() {
         follower = Constants.create(hardwareMap);
+        follower.setPose(startPose);
     }
 
     @Override
