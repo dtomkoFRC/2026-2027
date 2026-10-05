@@ -24,9 +24,9 @@ public class AutoTemplate extends OpMode {
 
     //Poses
     private final Pose startPose = p.of(72,0, 90);
-    private final Pose park = p.of(131, 25, 270);
-    private final Pose controlPose = p.of(0, 0, 0); //TODO
-    private final Pose park2 = p.of(0, 0, 0); //TODO
+    private final Pose park = p.of(131, 25, 90);
+    private final Pose controlPose = p.of(120, 62, 90);
+    private final Pose park2 = p.of(136, 114, 90);
 
     //Paths
     private Path park() {

@@ -8,7 +8,7 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name = "teleOpFieldCentric", group = "OpMode")
+//@TeleOp(name = "teleOpFieldCentric", group = "OpMode")
 public class TeleOpFieldCentric extends OpMode {
     private Follower follower;
     @Override

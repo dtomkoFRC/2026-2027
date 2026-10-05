@@ -1,8 +1,11 @@
 package org.firstinspires.ftc.teamcode;
 
+import static com.pedropathing.api.Paths.line;
+
 import com.pedropathing.follower.Follower;
 import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -10,8 +13,8 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@TeleOp(name = "TelemetryOpPedro", group = "OpMode")
-public class TelemetryOpPedro extends OpMode {
+@TeleOp(name = "TelemetryOpBlue", group = "OpMode")
+public class TelemetryOpBlue extends OpMode {
 
     //Motor declarations
     DcMotor intakeMotor;
@@ -21,9 +24,10 @@ public class TelemetryOpPedro extends OpMode {
     //Variable declarations
     private Follower follower;
     private Pose currentPose;
+    private final Pose hiveRight = new Pose(94, 14, Math.toRadians(90));
 
     //Constant declarations
-    private final Pose testPose = new Pose(144, 0, Math.toRadians(90));
+    private final Pose testStartPose = new Pose(144, 0, Math.toRadians(90));
 
     //Thread declarations
     private Thread intakeThread;
@@ -43,7 +47,7 @@ public class TelemetryOpPedro extends OpMode {
 
     @Override
     public void start() {
-        follower.setPose(testPose);
+        follower.setPose(testStartPose);
 
         intakeThread.start();
         outtakeThread.start();
@@ -52,13 +56,21 @@ public class TelemetryOpPedro extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.startWasPressed()) {
-            follower.setPose(testPose);
+            follower.setPose(testStartPose);
         }
 
-        ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
-        follower.update();
-
         currentPose = follower.pose();
+
+
+        if (gamepad1.dpad_right && currentPose.y() < 33 ) {
+            follower.follow(toRightHive());
+        }
+
+        if (!(follower.following())) {
+            ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
+        }
+
+        follower.update();
 
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
@@ -66,5 +78,7 @@ public class TelemetryOpPedro extends OpMode {
 
     }
 
-
+    private Path toRightHive() {
+        return line(currentPose, hiveRight).linear(currentPose, hiveRight);
+    }
 }
