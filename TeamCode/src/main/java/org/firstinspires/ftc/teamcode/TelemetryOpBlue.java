@@ -61,13 +61,16 @@ public class TelemetryOpBlue extends OpMode {
 
         currentPose = follower.pose();
 
+        if (gamepad1.touchpad) {
+            follower.stop();
+        }
 
         if (gamepad1.dpad_right && currentPose.y() < 33 ) {
             follower.follow(toRightHive());
         }
 
         if (!(follower.following())) {
-            ManualDrive.driveOrHold(follower, -gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
+            follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
         }
 
         follower.update();
