@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
+import org.firstinspires.ftc.teamcode.backend.TeleOpPoses;
 import org.firstinspires.ftc.teamcode.backend.Threads;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -25,10 +26,7 @@ public class TelemetryOpBlue extends OpMode {
     //Variable declarations
     private Follower follower;
     private Pose currentPose;
-    private final Pose hiveRight = new Pose(94, 14, Math.toRadians(90));
-
-    //Constant declarations
-    private final Pose testStartPose = new Pose(144, 0, Math.toRadians(90));
+    private TeleOpPoses poses;
 
     //Thread declarations
     private Thread intakeThread;
@@ -45,6 +43,8 @@ public class TelemetryOpBlue extends OpMode {
 
         follower = Constants.create(hardwareMap);
 
+        poses = new TeleOpPoses();
+
         //Initialize threads
         intakeThread = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo, gamepad1));
         outtakeThread = new Thread(new Threads.OuttakeThread(outtakeMotor, gamepad1));
@@ -52,7 +52,7 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void start() {
-        follower.setPose(testStartPose);
+        follower.setPose(poses.getPose("testStartPose"));
 
         intakeThread.start();
         outtakeThread.start();
@@ -61,7 +61,7 @@ public class TelemetryOpBlue extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.startWasPressed()) {
-            follower.setPose(testStartPose);
+            follower.setPose(poses.getPose("testStartPose"));
         }
 
         currentPose = follower.pose();
@@ -87,6 +87,6 @@ public class TelemetryOpBlue extends OpMode {
     }
 
     private Path toRightHive() {
-        return line(currentPose, hiveRight).linear(currentPose, hiveRight);
+        return line(currentPose, poses.getPose("hiveRight")).linear(currentPose, poses.getPose("hiveRight"));
     }
 }
