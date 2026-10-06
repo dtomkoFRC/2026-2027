@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.api.Paths.line;
 
 import com.pedropathing.follower.Follower;
-import com.pedropathing.follower.ManualDrive;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -11,6 +10,8 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
+import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
+import org.firstinspires.ftc.teamcode.backend.Threads;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp(name = "TelemetryOpBlue", group = "OpMode")
@@ -38,6 +39,10 @@ public class TelemetryOpBlue extends OpMode {
         intakeMotor = hardwareMap.get(DcMotor.class,"intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlowerServo");
+
+        HardwareConfig hardwareConfig = new HardwareConfig(intakeMotor, outtakeMotor, leftFlowerServo);
+        hardwareConfig.applyConfig();
+
         follower = Constants.create(hardwareMap);
 
         //Initialize threads

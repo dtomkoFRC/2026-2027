@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.backend;
 
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -38,7 +38,7 @@ public class Threads {
 
         public void run() {
             while (true) {
-                outtakeMotor.setPower(-gamepad1.right_trigger);
+                outtakeMotor.setPower(gamepad1.right_trigger);
             }
         }
     }
