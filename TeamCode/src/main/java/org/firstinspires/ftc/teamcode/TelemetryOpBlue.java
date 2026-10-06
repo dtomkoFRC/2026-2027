@@ -45,9 +45,11 @@ public class TelemetryOpBlue extends OpMode {
 
         poses = new TeleOpPoses();
 
+        Threads.setGamepads(gamepad1, gamepad2);
+
         //Initialize threads
-        intakeThread = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo, gamepad1));
-        outtakeThread = new Thread(new Threads.OuttakeThread(outtakeMotor, gamepad1));
+        intakeThread = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo));
+        outtakeThread = new Thread(new Threads.OuttakeThread(outtakeMotor));
     }
 
     @Override

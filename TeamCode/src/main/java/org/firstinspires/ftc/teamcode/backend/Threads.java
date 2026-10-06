@@ -5,15 +5,21 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
 public class Threads {
+
+    private static Gamepad gamepad1;
+    private static Gamepad gamepad2;
+
+    public static void setGamepads(Gamepad gamepad1, Gamepad gamepad2){
+        Threads.gamepad1 = gamepad1;
+        Threads.gamepad2 = gamepad2;
+    }
     public static class IntakeThread implements Runnable {
         DcMotor intakeMotor;
         CRServo leftFlowerServo;
-        Gamepad gamepad1;
 
-        public IntakeThread(DcMotor intakeMotor, CRServo leftFlowerServo, Gamepad gamepad1) {
+        public IntakeThread(DcMotor intakeMotor, CRServo leftFlowerServo) {
             this.intakeMotor = intakeMotor;
             this.leftFlowerServo = leftFlowerServo;
-            this.gamepad1 = gamepad1;
         }
 
         public void run() {
@@ -29,11 +35,9 @@ public class Threads {
 
     public static class OuttakeThread implements Runnable {
         DcMotor outtakeMotor;
-        Gamepad gamepad1;
 
-        public OuttakeThread(DcMotor outtakeMotor, Gamepad gamepad1) {
+        public OuttakeThread(DcMotor outtakeMotor) {
             this.outtakeMotor = outtakeMotor;
-            this.gamepad1 = gamepad1;
         }
 
         public void run() {
