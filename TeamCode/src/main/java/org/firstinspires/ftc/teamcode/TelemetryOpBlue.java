@@ -12,8 +12,11 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.TeleOpPoses;
+import org.firstinspires.ftc.teamcode.backend.TeleOpPoses.*;
 import org.firstinspires.ftc.teamcode.backend.Threads;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
+
+import java.util.concurrent.atomic.AtomicReference;
 
 @TeleOp(name = "TelemetryOpBlue", group = "OpMode")
 public class TelemetryOpBlue extends OpMode {
@@ -32,8 +35,13 @@ public class TelemetryOpBlue extends OpMode {
     private Thread intakeThread;
     private Thread outtakeThread;
 
+    //Atomic Variables
+    private final AtomicReference<Boolean> hasStopped = new AtomicReference<>();
+
     @Override
     public void init() {
+        hasStopped.set(false);
+        Threads.setVariables(hasStopped);
         intakeMotor = hardwareMap.get(DcMotor.class,"intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlowerServo");
@@ -54,7 +62,7 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void start() {
-        follower.setPose(poses.getPose("testStartPose"));
+        follower.setPose(poses.getPose(TeleOpPoses.TEST_START_POSE));
 
         intakeThread.start();
         outtakeThread.start();
@@ -63,7 +71,7 @@ public class TelemetryOpBlue extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.startWasPressed()) {
-            follower.setPose(poses.getPose("testStartPose"));
+            follower.setPose(poses.getPose(TeleOpPoses.TEST_START_POSE));
         }
 
         currentPose = follower.pose();
@@ -85,10 +93,16 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
+    }
 
+    @Override
+    public void stop() {
+        hasStopped.set(true);
+        intakeThread.interrupt();
+        outtakeThread.interrupt();
     }
 
     private Path toRightHive() {
-        return line(currentPose, poses.getPose("hiveRight")).linear(currentPose, poses.getPose("hiveRight"));
+        return line(currentPose, poses.getPose(TeleOpPoses.BLUE_SOUTH)).linear(currentPose, poses.getPose(TeleOpPoses.BLUE_SOUTH));
     }
 }
