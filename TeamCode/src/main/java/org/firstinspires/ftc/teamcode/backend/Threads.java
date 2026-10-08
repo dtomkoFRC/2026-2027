@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.backend;
 
+import com.pedropathing.follower.Follower;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -51,6 +52,20 @@ public class Threads {
         public void run() {
             while (!hasStopped.get()) {
                 outtakeMotor.setPower(gamepad1.right_trigger);
+            }
+        }
+    }
+
+    public static class PositionSolvingThread implements Runnable {
+        Follower follower;
+
+        public PositionSolvingThread(Follower follower) {
+            this.follower = follower;
+        }
+
+        public void run() {
+            while (!hasStopped.get()) {
+
             }
         }
     }

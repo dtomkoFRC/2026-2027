@@ -31,11 +31,9 @@ public class TelemetryOpBlue extends OpMode {
     private Pose currentPose;
     private TeleOpPoses poses;
 
-    //Thread declarations
-    private Thread intakeThread;
-    private Thread outtakeThread;
+    Thread[] threads = new Thread[3];
 
-    //Atomic Variables
+    //Atomic variables
     private final AtomicReference<Boolean> hasStopped = new AtomicReference<>();
 
     @Override
@@ -56,16 +54,17 @@ public class TelemetryOpBlue extends OpMode {
         Threads.setGamepads(gamepad1, gamepad2);
 
         //Initialize threads
-        intakeThread = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo));
-        outtakeThread = new Thread(new Threads.OuttakeThread(outtakeMotor));
+        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo));
+        threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
     }
 
     @Override
     public void start() {
         follower.setPose(poses.getPose(TeleOpPoses.TEST_START_POSE));
 
-        intakeThread.start();
-        outtakeThread.start();
+        for (int x = 1; x < threads.length; x++) {
+            threads[x].start();
+        }
     }
 
     @Override
@@ -98,8 +97,9 @@ public class TelemetryOpBlue extends OpMode {
     @Override
     public void stop() {
         hasStopped.set(true);
-        intakeThread.interrupt();
-        outtakeThread.interrupt();
+        for (int x = 1; x < threads.length; x++) {
+            threads[x].interrupt();
+        }
     }
 
     private Path toRightHive() {
