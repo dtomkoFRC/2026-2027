@@ -1,16 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
-import static com.pedropathing.api.Paths.line;
-
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
+import org.firstinspires.ftc.teamcode.backend.PoseEnums;
 import org.firstinspires.ftc.teamcode.backend.TeleOpPoses;
 import org.firstinspires.ftc.teamcode.backend.TeleOpPoses.*;
 import org.firstinspires.ftc.teamcode.backend.Threads;
@@ -28,6 +26,7 @@ public class TelemetryOpBlue extends OpMode {
 
     //Variable declarations
     private Follower follower;
+    @SuppressWarnings("FieldCanBeLocal")
     private Pose currentPose;
     private TeleOpPoses poses;
 
@@ -39,8 +38,9 @@ public class TelemetryOpBlue extends OpMode {
     @Override
     public void init() {
         hasStopped.set(false);
+
         Threads.setVariables(hasStopped);
-        intakeMotor = hardwareMap.get(DcMotor.class,"intakeMotor");
+        intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlowerServo");
 
@@ -56,11 +56,12 @@ public class TelemetryOpBlue extends OpMode {
         //Initialize threads
         threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
+        threads[2] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
     }
 
     @Override
     public void start() {
-        follower.setPose(poses.getPose(TeleOpPoses.TEST_START_POSE));
+        follower.setPose(poses.getPose(PoseEnums.TEST_START_POSE));
 
         for (int x = 1; x < threads.length; x++) {
             threads[x].start();
@@ -70,17 +71,13 @@ public class TelemetryOpBlue extends OpMode {
     @Override
     public void loop() {
         if (gamepad1.startWasPressed()) {
-            follower.setPose(poses.getPose(TeleOpPoses.TEST_START_POSE));
+            follower.setPose(poses.getPose(PoseEnums.TEST_START_POSE));
         }
 
         currentPose = follower.pose();
 
         if (gamepad1.touchpad) {
             follower.stop();
-        }
-
-        if (gamepad1.dpad_right && currentPose.y() < 33 ) {
-            follower.follow(toRightHive());
         }
 
         if (!(follower.following())) {
@@ -97,12 +94,9 @@ public class TelemetryOpBlue extends OpMode {
     @Override
     public void stop() {
         hasStopped.set(true);
+
         for (int x = 1; x < threads.length; x++) {
             threads[x].interrupt();
         }
-    }
-
-    private Path toRightHive() {
-        return line(currentPose, poses.getPose(TeleOpPoses.BLUE_SOUTH)).linear(currentPose, poses.getPose(TeleOpPoses.BLUE_SOUTH));
     }
 }
