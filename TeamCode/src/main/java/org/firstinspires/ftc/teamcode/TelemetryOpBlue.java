@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
@@ -24,6 +25,9 @@ public class TelemetryOpBlue extends OpMode {
     DcMotor outtakeMotor;
     CRServo leftFlowerServo;
 
+    //Sensor declarations
+    Limelight3A limelight;
+
     //Variable declarations
     private Follower follower;
     @SuppressWarnings("FieldCanBeLocal")
@@ -40,11 +44,9 @@ public class TelemetryOpBlue extends OpMode {
         hasStopped.set(false);
 
         Threads.setVariables(hasStopped);
-        intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
-        outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
-        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlowerServo");
 
-        HardwareConfig hardwareConfig = new HardwareConfig(intakeMotor, outtakeMotor, leftFlowerServo);
+        HardwareConfig hardwareConfig = new HardwareConfig(hardwareMap, intakeMotor, outtakeMotor, leftFlowerServo, limelight);
+        hardwareConfig.linkHardwareMap();
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -52,6 +54,9 @@ public class TelemetryOpBlue extends OpMode {
         poses = new TeleOpPoses();
 
         Threads.setGamepads(gamepad1, gamepad2);
+
+        limelight.pipelineSwitch(0);
+        limelight.start();
 
         //Initialize threads
         threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo));
