@@ -1,10 +1,7 @@
 package org.firstinspires.ftc.teamcode.backend;
 
-import static com.pedropathing.api.Paths.line;
-
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
-import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
@@ -68,7 +65,7 @@ public class Threads {
         Pose currentPose;
         TeleOpPoses poses;
 
-        public PositionSolvingThread(Follower follower, AllianceColor color, TeleOpPoses poses) {
+        public PositionSolvingThread(Follower follower) {
             this.follower = follower;
             this.color = color;
             this.poses = poses;
