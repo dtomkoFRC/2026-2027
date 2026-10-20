@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode.backend;
 
 import static com.pedropathing.api.Paths.line;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
+
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -39,7 +41,7 @@ public class Threads {
 
         public void run() {
             while (!hasStopped.get()) {
-                intakeMotor.setPower(gamepad1.left_trigger);
+                intakeMotor.setPower(gamepad1.left_trigger * 0.4);
                 if (gamepad1.dpad_left)
                     leftFlowerServo.setPower(1);
                 else

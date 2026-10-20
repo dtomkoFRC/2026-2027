@@ -71,7 +71,7 @@ public class TelemetryOpBlue extends OpMode {
     public void start() {
         follower.setPose(poses.getPose(PoseEnums.TEST_START_POSE));
 
-        for (int x = 1; x < threads.length; x++) {
+        for (int x = 0; x < threads.length; x++) {
             threads[x].start();
         }
     }
@@ -103,7 +103,7 @@ public class TelemetryOpBlue extends OpMode {
     public void stop() {
         hasStopped.set(true);
 
-        for (int x = 1; x < threads.length; x++) {
+        for (int x = 0; x < threads.length; x++) {
             threads[x].interrupt();
         }
     }
