@@ -9,6 +9,7 @@ import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
+import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.PoseEnums;
 import org.firstinspires.ftc.teamcode.backend.TeleOpPoses;
 import org.firstinspires.ftc.teamcode.backend.TeleOpPoses.*;
@@ -69,10 +70,10 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void start() {
-        follower.setPose(poses.getPose(PoseEnums.TEST_START_POSE));
+        follower.setPose(OpModeStorage.getPose());
 
-        for (int x = 0; x < threads.length; x++) {
-            threads[x].start();
+        for (Thread thread : threads) {
+            thread.start();
         }
     }
 
@@ -103,8 +104,8 @@ public class TelemetryOpBlue extends OpMode {
     public void stop() {
         hasStopped.set(true);
 
-        for (int x = 0; x < threads.length; x++) {
-            threads[x].interrupt();
+        for (Thread thread : threads) {
+            thread.interrupt();
         }
     }
 }
