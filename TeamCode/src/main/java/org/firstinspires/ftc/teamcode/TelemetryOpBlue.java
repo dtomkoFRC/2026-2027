@@ -45,8 +45,11 @@ public class TelemetryOpBlue extends OpMode {
 
         Threads.setVariables(hasStopped);
 
-        HardwareConfig hardwareConfig = new HardwareConfig(hardwareMap, intakeMotor, outtakeMotor, leftFlowerServo, limelight);
-        hardwareConfig.linkHardwareMap();
+        intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
+        outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
+        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlowerServo");
+
+        HardwareConfig hardwareConfig = new HardwareConfig(intakeMotor, outtakeMotor, leftFlowerServo, limelight);
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -55,8 +58,8 @@ public class TelemetryOpBlue extends OpMode {
 
         Threads.setGamepads(gamepad1, gamepad2);
 
-        limelight.pipelineSwitch(0);
-        limelight.start();
+//        limelight.pipelineSwitch(0);
+//        limelight.start();
 
         //Initialize threads
         threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo));
