@@ -6,7 +6,9 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
@@ -25,9 +27,12 @@ public class TelemetryOpBlue extends OpMode {
     DcMotor intakeMotor;
     DcMotor outtakeMotor;
     CRServo leftFlowerServo;
+    Servo leftLaunchServo;
+    Servo rightLaunchServo;
 
     //Sensor declarations
     Limelight3A limelight;
+    ColorSensor colorSensor1;
 
     //Variable declarations
     private Follower follower;
@@ -35,7 +40,10 @@ public class TelemetryOpBlue extends OpMode {
     private Pose currentPose;
     private TeleOpPoses poses;
 
-    Thread[] threads = new Thread[3];
+    private double leftServoPos = 0;
+    private double rightServoPos = 0;
+
+    Thread[] threads = new Thread[2];
 
     //Atomic variables
     private final AtomicReference<Boolean> hasStopped = new AtomicReference<>();
@@ -49,8 +57,11 @@ public class TelemetryOpBlue extends OpMode {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlowerServo");
+        leftLaunchServo = hardwareMap.get(Servo.class, "leftLaunchServo");
+        rightLaunchServo = hardwareMap.get(Servo.class, "rightLaunchServo");
+        colorSensor1 = hardwareMap.get(ColorSensor.class, "colorSensor1");
 
-        HardwareConfig hardwareConfig = new HardwareConfig(intakeMotor, outtakeMotor, leftFlowerServo, limelight);
+        HardwareConfig hardwareConfig = new HardwareConfig(intakeMotor, outtakeMotor, leftFlowerServo);
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -65,7 +76,7 @@ public class TelemetryOpBlue extends OpMode {
         //Initialize threads
         threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
-        threads[2] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
+//        threads[2] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
     }
 
     @Override
@@ -94,10 +105,28 @@ public class TelemetryOpBlue extends OpMode {
         }
 
         follower.update();
+        if (gamepad1.dpad_right) {
+            leftServoPos += .01;
+        }
+        if (gamepad1.dpad_left) {
+            leftServoPos -= .01;
+        }
+        if (gamepad1.dpad_up) {
+            rightServoPos += .01;
+        }
+        if (gamepad1.dpad_down) {
+            rightServoPos -= .01;
+        }
+
+        leftLaunchServo.setPosition(leftServoPos);
+        rightLaunchServo.setPosition(rightServoPos);
 
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
+        telemetry.addData("LEFT_SERVO_POS", leftServoPos);
+        telemetry.addData("RIGHT_SERVO_POS", rightServoPos);
+
     }
 
     @Override

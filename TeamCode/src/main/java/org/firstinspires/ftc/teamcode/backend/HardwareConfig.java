@@ -12,23 +12,19 @@ import com.qualcomm.robotcore.hardware.HardwareMap;
 public final class HardwareConfig {
 
     //Motor variables
-    private DcMotor intakeMotor;
-    private DcMotor outtakeMotor;
-    private CRServo leftFlowerServo;
-
-    //Sensor variables
-    private Limelight3A limelight;
+    private final DcMotor intakeMotor;
+    private final DcMotor outtakeMotor;
+    private final CRServo leftFlowerServo;
 
     //Motor configurations
     private final DcMotorSimple.Direction intakeMotorDirection = FORWARD;
     private final DcMotorSimple.Direction outtakeMotorDirection = REVERSE;
     private final DcMotorSimple.Direction leftFlowerServoDirection = FORWARD;
 
-    public HardwareConfig(DcMotor intakeMotor, DcMotor outtakeMotor, CRServo leftFlowerServo, Limelight3A limelight) {
+    public HardwareConfig(DcMotor intakeMotor, DcMotor outtakeMotor, CRServo leftFlowerServo) {
         this.intakeMotor = intakeMotor;
         this.outtakeMotor = outtakeMotor;
         this.leftFlowerServo = leftFlowerServo;
-        this.limelight = limelight;
     }
 
     public void applyConfig() {
