@@ -5,7 +5,6 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -26,7 +25,6 @@ public class TelemetryOpBlue extends OpMode {
     //Motor declarations
     DcMotor intakeMotor;
     DcMotor outtakeMotor;
-    CRServo leftFlowerServo;
     Servo leftLaunchServo;
     Servo rightLaunchServo;
 
@@ -56,12 +54,11 @@ public class TelemetryOpBlue extends OpMode {
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
-        leftFlowerServo = hardwareMap.get(CRServo.class, "leftFlowerServo");
         leftLaunchServo = hardwareMap.get(Servo.class, "leftLaunchServo");
         rightLaunchServo = hardwareMap.get(Servo.class, "rightLaunchServo");
         colorSensor1 = hardwareMap.get(ColorSensor.class, "colorSensor1");
 
-        HardwareConfig hardwareConfig = new HardwareConfig(intakeMotor, outtakeMotor, leftFlowerServo);
+        HardwareConfig hardwareConfig = new HardwareConfig(outtakeMotor, leftLaunchServo);
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -74,7 +71,7 @@ public class TelemetryOpBlue extends OpMode {
 //        limelight.start();
 
         //Initialize threads
-        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, leftFlowerServo));
+        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
 //        threads[2] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
     }
@@ -126,7 +123,6 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
         telemetry.addData("LEFT_SERVO_POS", leftServoPos);
         telemetry.addData("RIGHT_SERVO_POS", rightServoPos);
-
     }
 
     @Override

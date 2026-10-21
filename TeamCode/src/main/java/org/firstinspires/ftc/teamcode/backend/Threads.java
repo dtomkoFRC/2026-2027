@@ -2,12 +2,9 @@ package org.firstinspires.ftc.teamcode.backend;
 
 import static com.pedropathing.api.Paths.line;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.telemetry;
-
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
@@ -32,20 +29,14 @@ public class Threads {
 
     public static class IntakeThread implements Runnable {
         DcMotor intakeMotor;
-        CRServo leftFlowerServo;
 
-        public IntakeThread(DcMotor intakeMotor, CRServo leftFlowerServo) {
+        public IntakeThread(DcMotor intakeMotor) {
             this.intakeMotor = intakeMotor;
-            this.leftFlowerServo = leftFlowerServo;
         }
 
         public void run() {
             while (!hasStopped.get()) {
                 intakeMotor.setPower(gamepad1.left_trigger * 0.4);
-                if (gamepad1.dpad_left)
-                    leftFlowerServo.setPower(1);
-                else
-                    leftFlowerServo.setPower(0);
             }
         }
     }
@@ -63,6 +54,10 @@ public class Threads {
             }
         }
     }
+
+//    public static class LaunchServoThread implements Runnable {
+//
+//    }
 
     public static class PositionSolvingThread implements Runnable {
         Follower follower;
