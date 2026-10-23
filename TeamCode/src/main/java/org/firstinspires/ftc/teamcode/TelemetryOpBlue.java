@@ -1,14 +1,18 @@
 package org.firstinspires.ftc.teamcode;
 
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.LAUNCH_SERVO_DB_TIMER;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
+
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.ColorSensor;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Servo;
 
+import org.firstinspires.ftc.teamcode.backend.ColorSensorEx;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.PoseEnums;
@@ -25,23 +29,20 @@ public class TelemetryOpBlue extends OpMode {
     //Motor declarations
     DcMotor intakeMotor;
     DcMotor outtakeMotor;
-    Servo leftLaunchServo;
-    Servo rightLaunchServo;
+    Servo launchServo;
 
     //Sensor declarations
     Limelight3A limelight;
-    ColorSensor colorSensor1;
+    ColorSensorEx colorSensor1;
 
     //Variable declarations
     private Follower follower;
     @SuppressWarnings("FieldCanBeLocal")
     private Pose currentPose;
     private TeleOpPoses poses;
-
-    private double leftServoPos = 0;
-    private double rightServoPos = 0;
-
-    Thread[] threads = new Thread[2];
+    private boolean launchServoDb = false;
+    private int launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
+    Thread[] threads = new Thread[3];
 
     //Atomic variables
     private final AtomicReference<Boolean> hasStopped = new AtomicReference<>();
@@ -54,11 +55,11 @@ public class TelemetryOpBlue extends OpMode {
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
-        leftLaunchServo = hardwareMap.get(Servo.class, "leftLaunchServo");
-        rightLaunchServo = hardwareMap.get(Servo.class, "rightLaunchServo");
-        colorSensor1 = hardwareMap.get(ColorSensor.class, "colorSensor1");
+        launchServo = hardwareMap.get(Servo.class, "launchServo");
 
-        HardwareConfig hardwareConfig = new HardwareConfig(outtakeMotor, leftLaunchServo);
+        colorSensor1 = new ColorSensorEx(hardwareMap, "colorSensor1");
+
+        HardwareConfig hardwareConfig = new HardwareConfig(outtakeMotor);
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -73,7 +74,7 @@ public class TelemetryOpBlue extends OpMode {
         //Initialize threads
         threads[0] = new Thread(new Threads.IntakeThread(intakeMotor));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
-//        threads[2] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
+        threads[2] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
     }
 
     @Override
@@ -102,27 +103,29 @@ public class TelemetryOpBlue extends OpMode {
         }
 
         follower.update();
-        if (gamepad1.dpad_right) {
-            leftServoPos += .01;
-        }
-        if (gamepad1.dpad_left) {
-            leftServoPos -= .01;
-        }
-        if (gamepad1.dpad_up) {
-            rightServoPos += .01;
-        }
-        if (gamepad1.dpad_down) {
-            rightServoPos -= .01;
+
+        if (launchServoDb) {
+            if (launchServoDbTimer < 0) {
+                launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
+                launchServoDb = false;
+            } else {
+                launchServoDbTimer--;
+            }
         }
 
-        leftLaunchServo.setPosition(leftServoPos);
-        rightLaunchServo.setPosition(rightServoPos);
+        if ((gamepad1.left_bumper || gamepad1.right_bumper) && !launchServoDb) {
+            launchServoDb = true;
+            if (launchServo.getPosition() == OPEN_LAUNCH_POS) {
+                launchServo.setPosition(CLOSED_LAUNCH_POS);
+            } else {
+                launchServo.setPosition(OPEN_LAUNCH_POS);
+            }
+        }
 
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
-        telemetry.addData("LEFT_SERVO_POS", leftServoPos);
-        telemetry.addData("RIGHT_SERVO_POS", rightServoPos);
+        telemetry.addData("sensor1argb", colorSensor1.getARGB());
     }
 
     @Override
