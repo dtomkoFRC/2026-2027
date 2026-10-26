@@ -7,6 +7,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.AllianceColor;
 
@@ -55,9 +56,20 @@ public class Threads {
         }
     }
 
-//    public static class LaunchServoThread implements Runnable {
-//
-//    }
+    public static class LaunchServoThread implements Runnable {
+        ColorSensorEx colorSensor1;
+        Servo launchServo;
+        byte[] argb;
+
+        public LaunchServoThread(ColorSensorEx colorSensor1, Servo launchServo) {
+            this.colorSensor1 = colorSensor1;
+            this.launchServo = launchServo;
+        }
+
+        public void run() {
+            argb = colorSensor1.getARGB();
+        }
+    }
 
     public static class PositionSolvingThread implements Runnable {
         Follower follower;

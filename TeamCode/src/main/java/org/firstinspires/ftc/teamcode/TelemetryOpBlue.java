@@ -21,6 +21,7 @@ import org.firstinspires.ftc.teamcode.backend.TeleOpPoses.*;
 import org.firstinspires.ftc.teamcode.backend.Threads;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
 @TeleOp(name = "TelemetryOpBlue", group = "OpMode")
@@ -42,7 +43,7 @@ public class TelemetryOpBlue extends OpMode {
     private TeleOpPoses poses;
     private boolean launchServoDb = false;
     private int launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
-    Thread[] threads = new Thread[3];
+    Thread[] threads = new Thread[4];
 
     //Atomic variables
     private final AtomicReference<Boolean> hasStopped = new AtomicReference<>();
@@ -74,7 +75,8 @@ public class TelemetryOpBlue extends OpMode {
         //Initialize threads
         threads[0] = new Thread(new Threads.IntakeThread(intakeMotor));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
-        threads[2] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
+        threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, launchServo));
+        threads[3] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
     }
 
     @Override
@@ -125,7 +127,7 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
-        telemetry.addData("sensor1argb", colorSensor1.getARGB());
+        telemetry.addData("ARGB_1", Arrays.toString(colorSensor1.getARGB()));
     }
 
     @Override
