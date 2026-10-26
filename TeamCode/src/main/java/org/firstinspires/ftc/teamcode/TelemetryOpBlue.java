@@ -10,10 +10,11 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
-import org.firstinspires.ftc.teamcode.backend.ColorSensorEx;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.PoseEnums;
@@ -21,7 +22,6 @@ import org.firstinspires.ftc.teamcode.backend.TeleOpPoses;
 import org.firstinspires.ftc.teamcode.backend.Threads;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-import java.util.Arrays;
 import java.util.concurrent.atomic.AtomicReference;
 
 @TeleOp(name = "TelemetryOpBlue", group = "OpMode")
@@ -34,7 +34,7 @@ public class TelemetryOpBlue extends OpMode {
 
     //Sensor declarations
     Limelight3A limelight;
-    ColorSensorEx colorSensor1;
+    NormalizedColorSensor colorSensor1;
 
     //Variable declarations
     private Follower follower;
@@ -43,6 +43,8 @@ public class TelemetryOpBlue extends OpMode {
     private TeleOpPoses poses;
     private boolean launchServoDb = false;
     private int launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
+    @SuppressWarnings("FieldCanBeLocal")
+    private NormalizedRGBA colors;
     Thread[] threads = new Thread[4];
 
     //Atomic variables
@@ -57,8 +59,7 @@ public class TelemetryOpBlue extends OpMode {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
-
-        colorSensor1 = new ColorSensorEx(hardwareMap, "colorSensor1");
+        colorSensor1 = hardwareMap.get(NormalizedColorSensor.class, "colorSensor1");
 
         HardwareConfig hardwareConfig = new HardwareConfig(outtakeMotor);
         hardwareConfig.applyConfig();
@@ -124,10 +125,12 @@ public class TelemetryOpBlue extends OpMode {
             }
         }
 
+        colors = colorSensor1.getNormalizedColors();
+
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
-        telemetry.addData("ARGB_1", Arrays.toString(colorSensor1.getARGB()));
+        telemetry.addData("RGB_1", colors.red + ", " + colors.green + ", " + colors.blue);
     }
 
     @Override

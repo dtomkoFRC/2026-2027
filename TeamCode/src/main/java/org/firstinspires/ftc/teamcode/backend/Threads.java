@@ -7,6 +7,7 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import java.util.concurrent.atomic.AtomicReference;
@@ -55,17 +56,15 @@ public class Threads {
     }
 
     public static class LaunchServoThread implements Runnable {
-        ColorSensorEx colorSensor1;
+        NormalizedColorSensor colorSensor1;
         Servo launchServo;
-        byte[] argb;
 
-        public LaunchServoThread(ColorSensorEx colorSensor1, Servo launchServo) {
+        public LaunchServoThread(NormalizedColorSensor colorSensor1, Servo launchServo) {
             this.colorSensor1 = colorSensor1;
             this.launchServo = launchServo;
         }
 
         public void run() {
-            argb = colorSensor1.getARGB();
         }
     }
 
