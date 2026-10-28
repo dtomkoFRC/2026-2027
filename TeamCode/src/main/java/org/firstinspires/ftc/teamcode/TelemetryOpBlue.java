@@ -9,6 +9,7 @@ import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
@@ -31,6 +32,7 @@ public class TelemetryOpBlue extends OpMode {
     DcMotor intakeMotor;
     DcMotor outtakeMotor;
     Servo launchServo;
+    CRServo intakeServo;
 
     //Sensor declarations
     Limelight3A limelight;
@@ -59,6 +61,7 @@ public class TelemetryOpBlue extends OpMode {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
+        intakeServo = hardwareMap.get(CRServo.class, "intakeServo");
         colorSensor1 = hardwareMap.get(NormalizedColorSensor.class, "colorSensor1");
 
         HardwareConfig hardwareConfig = new HardwareConfig(outtakeMotor);
@@ -74,7 +77,7 @@ public class TelemetryOpBlue extends OpMode {
 //        limelight.start();
 
         //Initialize threads
-        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor));
+        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, intakeServo));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
         threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, launchServo));
         threads[3] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
@@ -91,6 +94,9 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void loop() {
+        gamepad1.setLedColor(255, 30, 0, -1);
+        gamepad2.setLedColor(252, 243,174, -1);
+
         if (gamepad1.startWasPressed()) {
             follower.setPose(poses.getPose(PoseEnums.TEST_START_POSE));
         }
@@ -116,7 +122,7 @@ public class TelemetryOpBlue extends OpMode {
             }
         }
 
-        if ((gamepad1.left_bumper || gamepad1.right_bumper) && !launchServoDb) {
+        if ((gamepad1.y) && !launchServoDb) {
             launchServoDb = true;
             if (launchServo.getPosition() == OPEN_LAUNCH_POS) {
                 launchServo.setPosition(CLOSED_LAUNCH_POS);
@@ -130,7 +136,7 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
-        telemetry.addData("RGB_1", colors.red + ", " + colors.green + ", " + colors.blue);
+        telemetry.addData("RGB_1", colors.red * 1000 + ", " + colors.green * 1000 + ", " + colors.blue * 1000);
     }
 
     @Override

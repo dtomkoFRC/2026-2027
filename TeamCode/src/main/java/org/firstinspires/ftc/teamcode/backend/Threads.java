@@ -5,9 +5,11 @@ import static com.pedropathing.api.Paths.line;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
+import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import java.util.concurrent.atomic.AtomicReference;
@@ -29,14 +31,21 @@ public class Threads {
 
     public static class IntakeThread implements Runnable {
         DcMotor intakeMotor;
+        CRServo intakeServo;
 
-        public IntakeThread(DcMotor intakeMotor) {
+        public IntakeThread(DcMotor intakeMotor, CRServo intakeServo) {
             this.intakeMotor = intakeMotor;
+            this.intakeServo = intakeServo;
         }
 
         public void run() {
             while (!hasStopped.get()) {
                 intakeMotor.setPower(gamepad1.left_trigger * 0.4);
+                if (gamepad1.left_bumper) {
+                    intakeServo.setPower(1);
+                } else {
+                    intakeServo.setPower(0);
+                }
             }
         }
     }
@@ -58,6 +67,7 @@ public class Threads {
     public static class LaunchServoThread implements Runnable {
         NormalizedColorSensor colorSensor1;
         Servo launchServo;
+        NormalizedRGBA colors;
 
         public LaunchServoThread(NormalizedColorSensor colorSensor1, Servo launchServo) {
             this.colorSensor1 = colorSensor1;
@@ -65,6 +75,25 @@ public class Threads {
         }
 
         public void run() {
+//            while (!hasStopped.get()) {
+//                colors = colorSensor1.getNormalizedColors();
+//                colors.red *= 1000;
+//                colors.green *= 1000;
+//                colors.blue *= 1000;
+//
+//                if (colors.red > colors.blue && colors.green > colors.blue) {
+//                    launchServo.setPosition(0.05);
+//                    break;
+//                }
+//                if (colors.red > colors.green || colors.red > colors.blue) {
+//                    launchServo.setPosition(0);
+//                    break;
+//                }
+//                if (colors.blue > colors.red || colors.blue > colors.green) {
+//                    launchServo.setPosition(0);
+//                    break;
+//                }
+//            }
         }
     }
 
