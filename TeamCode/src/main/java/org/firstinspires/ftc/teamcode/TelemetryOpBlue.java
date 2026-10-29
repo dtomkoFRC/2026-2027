@@ -94,7 +94,7 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void loop() {
-        gamepad1.setLedColor(255, 30, 0, -1);
+        gamepad1.setLedColor(255, 0, 0, -1);
         gamepad2.setLedColor(252, 243,174, -1);
 
         if (gamepad1.startWasPressed()) {

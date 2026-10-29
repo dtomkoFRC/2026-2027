@@ -40,7 +40,7 @@ public class Threads {
 
         public void run() {
             while (!hasStopped.get()) {
-                intakeMotor.setPower(gamepad1.left_trigger * 0.4);
+                intakeMotor.setPower(gamepad1.left_trigger * 0.7);
                 if (gamepad1.left_bumper) {
                     intakeServo.setPower(1);
                 } else {
