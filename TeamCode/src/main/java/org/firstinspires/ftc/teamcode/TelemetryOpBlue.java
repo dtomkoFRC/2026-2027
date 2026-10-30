@@ -14,6 +14,7 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
@@ -47,7 +48,8 @@ public class TelemetryOpBlue extends OpMode {
     private int launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
     @SuppressWarnings("FieldCanBeLocal")
     private NormalizedRGBA colors;
-    Thread[] threads = new Thread[4];
+    private final Thread[] threads = new Thread[5];
+    private final ElapsedTime timer = new ElapsedTime();
 
     //Atomic variables
     private final AtomicReference<Boolean> hasStopped = new AtomicReference<>();
@@ -81,10 +83,12 @@ public class TelemetryOpBlue extends OpMode {
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
         threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, launchServo));
         threads[3] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
+        threads[4] = new Thread(new Threads.GamepadLightingThread(timer));
     }
 
     @Override
     public void start() {
+        timer.reset();
         follower.setPose(OpModeStorage.getPose());
 
         for (Thread thread : threads) {
@@ -94,9 +98,6 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void loop() {
-        gamepad1.setLedColor(255, 0, 0, -1);
-        gamepad2.setLedColor(252, 243,174, -1);
-
         if (gamepad1.startWasPressed()) {
             follower.setPose(poses.getPose(PoseEnums.TEST_START_POSE));
         }

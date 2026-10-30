@@ -11,6 +11,7 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -25,7 +26,7 @@ public class Threads {
         Threads.gamepad2 = gamepad2;
     }
 
-    public static void setVariables(AtomicReference<Boolean> hasStopped){
+    public static void setVariables(AtomicReference<Boolean> hasStopped) {
         Threads.hasStopped = hasStopped;
     }
 
@@ -40,7 +41,7 @@ public class Threads {
 
         public void run() {
             while (!hasStopped.get()) {
-                intakeMotor.setPower(gamepad1.left_trigger * 0.7);
+                intakeMotor.setPower(gamepad1.left_trigger);
                 if (gamepad1.left_bumper) {
                     intakeServo.setPower(1);
                 } else {
@@ -147,6 +148,38 @@ public class Threads {
 
         private Path buildLine(PoseEnums targetPose) {
             return line(currentPose, poses.getPose(targetPose)).linear(currentPose, poses.getPose(targetPose));
+        }
+    }
+
+    public static class GamepadLightingThread implements Runnable {
+        ElapsedTime timer;
+
+        public GamepadLightingThread(ElapsedTime timer) {
+            this.timer = timer;
+        }
+
+        public void run() {
+            while (!hasStopped.get()) {
+                if (timer.seconds() < 90) {
+                    gamepad1.setLedColor(255, 0, 0, -1);
+                    gamepad2.setLedColor(252, 243,174, -1);
+                } else {
+                    gamepad1.setLedColor(255, 255 ,255, -1);
+                    gamepad2.setLedColor(255, 255 ,255, -1);
+                    try {
+                        Thread.sleep(250);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                    gamepad1.setLedColor(0, 128, 255, -1);
+                    gamepad2.setLedColor(0, 128, 255, -1);
+                    try {
+                        Thread.sleep(250);
+                    } catch (InterruptedException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+            }
         }
     }
 }
