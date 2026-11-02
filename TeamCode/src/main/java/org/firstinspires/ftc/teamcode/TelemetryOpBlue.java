@@ -7,15 +7,15 @@ import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.NormalizedColorSensor;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
@@ -33,11 +33,14 @@ public class TelemetryOpBlue extends OpMode {
     DcMotor intakeMotor;
     DcMotor outtakeMotor;
     Servo launchServo;
-    CRServo intakeServo;
 
     //Sensor declarations
     Limelight3A limelight;
-    NormalizedColorSensor colorSensor1;
+    RevColorSensorV3 colorSensor1;
+    RevColorSensorV3 colorSensor2;
+
+    //Light declarations
+    Servo light1;
 
     //Variable declarations
     private Follower follower;
@@ -47,7 +50,13 @@ public class TelemetryOpBlue extends OpMode {
     private boolean launchServoDb = false;
     private int launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
     @SuppressWarnings("FieldCanBeLocal")
-    private NormalizedRGBA colors;
+    private NormalizedRGBA colors1;
+    @SuppressWarnings("FieldCanBeLocal")
+    private NormalizedRGBA colors2;
+    @SuppressWarnings("FieldCanBeLocal")
+    private double distance1;
+    @SuppressWarnings("FieldCanBeLocal")
+    private double distance2;
     private final Thread[] threads = new Thread[5];
     private final ElapsedTime timer = new ElapsedTime();
 
@@ -63,10 +72,11 @@ public class TelemetryOpBlue extends OpMode {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
-        intakeServo = hardwareMap.get(CRServo.class, "intakeServo");
-        colorSensor1 = hardwareMap.get(NormalizedColorSensor.class, "colorSensor1");
+        colorSensor1 = hardwareMap.get(RevColorSensorV3.class, "colorSensor1");
+        colorSensor2 = hardwareMap.get(RevColorSensorV3.class, "colorSensor2");
+        light1 = hardwareMap.get(Servo.class, "light1");
 
-        HardwareConfig hardwareConfig = new HardwareConfig(outtakeMotor);
+        HardwareConfig hardwareConfig = new HardwareConfig(outtakeMotor, colorSensor1, colorSensor2);
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -79,9 +89,9 @@ public class TelemetryOpBlue extends OpMode {
 //        limelight.start();
 
         //Initialize threads
-        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, intakeServo));
+        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
-        threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, launchServo));
+        threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, colorSensor2, launchServo));
         threads[3] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
         threads[4] = new Thread(new Threads.GamepadLightingThread(timer));
     }
@@ -132,12 +142,23 @@ public class TelemetryOpBlue extends OpMode {
             }
         }
 
-        colors = colorSensor1.getNormalizedColors();
+        colors1 = colorSensor1.getNormalizedColors();
+        colors2 = colorSensor2.getNormalizedColors();
+
+        distance1 = colorSensor1.getDistance(DistanceUnit.CM);
+        distance2 = colorSensor2.getDistance(DistanceUnit.CM);
 
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
-        telemetry.addData("RGB_1", colors.red * 1000 + ", " + colors.green * 1000 + ", " + colors.blue * 1000);
+        telemetry.addData("RED_1", "%.3f", colors1.red);
+        telemetry.addData("GREEN_1", "%.3f", colors1.green);
+        telemetry.addData("BLUE_1", "%.3f", colors1.blue);
+        telemetry.addData("RED_2", "%.3f", colors2.red);
+        telemetry.addData("GREEN_2", "%.3f", colors2.green);
+        telemetry.addData("BLUE_2", "%.3f", colors2.blue);
+        telemetry.addData("DISTANCE_1", "%3.3f", distance1);
+        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
     }
 
     @Override
