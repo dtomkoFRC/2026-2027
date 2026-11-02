@@ -76,7 +76,7 @@ public class Threads {
         }
 
         public void run() {
-//            while (!hasStopped.get()) {
+            while (!hasStopped.get()) {
 //                colors = colorSensor1.getNormalizedColors();
 //                colors.red *= 1000;
 //                colors.green *= 1000;
@@ -94,7 +94,9 @@ public class Threads {
 //                    launchServo.setPosition(0);
 //                    break;
 //                }
-//            }
+
+                
+            }
         }
     }
 
