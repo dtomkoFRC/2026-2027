@@ -98,14 +98,20 @@ public class Threads {
                     if ((colors1.blue > colors1.green && colors1.green > colors2.red) || //Checking if it's blue
                             (colors2.blue > colors2.green && colors2.green > colors2.red)) {
                         launchServo.setPosition(OPEN_LAUNCH_POS);
+                        light1.setPosition(0.611);
                         sleep(1500);
+                        light1.setPosition(0);
                     } else if ((colors1.red > colors1.green && colors1.green > colors1.blue) || //Checking if it's red
                             (colors2.red > colors2.green && colors2.green > colors2.blue)) {
                         launchServo.setPosition(OPEN_LAUNCH_POS);
+                        light1.setPosition(0.277);
                         sleep(1500);
+                        light1.setPosition(0);
                     } else { //Then it's yellow
                         launchServo.setPosition(CLOSED_LAUNCH_POS);
+                        light1.setPosition(0.388);
                         sleep(1500);
+                        light1.setPosition(0);
                     }
                 }
             }
