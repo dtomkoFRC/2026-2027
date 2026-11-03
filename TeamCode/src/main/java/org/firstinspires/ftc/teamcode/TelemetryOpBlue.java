@@ -31,6 +31,7 @@ public class TelemetryOpBlue extends OpMode {
 
     //Motor declarations
     DcMotor intakeMotor;
+    DcMotor upperIntakeMotor;
     DcMotor outtakeMotor;
     Servo launchServo;
 
@@ -49,14 +50,10 @@ public class TelemetryOpBlue extends OpMode {
     private TeleOpPoses poses;
     private boolean launchServoDb = false;
     private int launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
-    @SuppressWarnings("FieldCanBeLocal")
-    private NormalizedRGBA colors1;
-    @SuppressWarnings("FieldCanBeLocal")
-    private NormalizedRGBA colors2;
-    @SuppressWarnings("FieldCanBeLocal")
-    private double distance1;
-    @SuppressWarnings("FieldCanBeLocal")
-    private double distance2;
+    NormalizedRGBA colors1;
+    NormalizedRGBA colors2;
+    double distance1;
+    double distance2;
     private final Thread[] threads = new Thread[5];
     private final ElapsedTime timer = new ElapsedTime();
 
@@ -70,13 +67,14 @@ public class TelemetryOpBlue extends OpMode {
         Threads.setVariables(hasStopped);
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
+        upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
         outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         colorSensor1 = hardwareMap.get(RevColorSensorV3.class, "colorSensor1");
         colorSensor2 = hardwareMap.get(RevColorSensorV3.class, "colorSensor2");
         light1 = hardwareMap.get(Servo.class, "light1");
 
-        HardwareConfig hardwareConfig = new HardwareConfig(outtakeMotor, colorSensor1, colorSensor2);
+        HardwareConfig hardwareConfig = new HardwareConfig(upperIntakeMotor, outtakeMotor, colorSensor1, colorSensor2);
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -89,7 +87,7 @@ public class TelemetryOpBlue extends OpMode {
 //        limelight.start();
 
         //Initialize threads
-        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor));
+        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
         threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, colorSensor2, launchServo));
         threads[3] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));

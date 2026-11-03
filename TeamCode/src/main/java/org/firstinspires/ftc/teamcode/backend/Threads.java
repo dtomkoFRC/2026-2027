@@ -33,19 +33,21 @@ public class Threads {
 
     public static class IntakeThread implements Runnable {
         DcMotor intakeMotor;
+        DcMotor upperIntakeMotor;
 
-        public IntakeThread(DcMotor intakeMotor) {
+        public IntakeThread(DcMotor intakeMotor, DcMotor upperIntakeMotor) {
             this.intakeMotor = intakeMotor;
+            this.upperIntakeMotor = upperIntakeMotor;
         }
 
         public void run() {
             while (!hasStopped.get()) {
                 intakeMotor.setPower(gamepad1.left_trigger);
-//                if (gamepad1.left_bumper) {
-
-//                } else {
-
-//                }
+                if (gamepad1.left_bumper) {
+                    upperIntakeMotor.setPower(1);
+                } else {
+                    upperIntakeMotor.setPower(0);
+                }
             }
         }
     }
