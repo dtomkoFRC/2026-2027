@@ -2,6 +2,9 @@ package org.firstinspires.ftc.teamcode.backend;
 
 import static com.pedropathing.api.Paths.line;
 
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
+
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
@@ -70,31 +73,42 @@ public class Threads {
         RevColorSensorV3 colorSensor1;
         RevColorSensorV3 colorSensor2;
         Servo launchServo;
+        Servo light1;
         NormalizedRGBA colors1;
         NormalizedRGBA colors2;
         double distance1;
         double distance2;
 
-        public LaunchServoThread(RevColorSensorV3 colorSensor1, RevColorSensorV3 colorSensor2, Servo launchServo) {
+        public LaunchServoThread(RevColorSensorV3 colorSensor1, RevColorSensorV3 colorSensor2, Servo launchServo, Servo light1) {
             this.colorSensor1 = colorSensor1;
             this.colorSensor2 = colorSensor2;
             this.launchServo = launchServo;
+            this.light1 = light1;
         }
 
         public void run() {
-//            while (!hasStopped.get()) {
-//                colors1 = colorSensor1.getNormalizedColors();
-//                colors2 = colorSensor2.getNormalizedColors();
-//                colors1.red *= 1000;
-//                colors1.green *= 1000;
-//                colors1.blue *= 1000;
-//                colors2.red *= 1000;
-//                colors2.green *= 1000;
-//                colors2.blue *= 1000;
-//
-//                distance1 = ((DistanceSensor)colorSensor1).getDistance(DistanceUnit.CM);
-//                distance2 = ((DistanceSensor)colorSensor2).getDistance(DistanceUnit.CM);
-//            }
+            while (!hasStopped.get()) {
+                colors1 = colorSensor1.getNormalizedColors();
+                colors2 = colorSensor2.getNormalizedColors();
+
+                distance1 = colorSensor1.getDistance(DistanceUnit.CM);
+                distance2 = colorSensor2.getDistance(DistanceUnit.CM);
+
+                if ((distance1 < 4 || distance2 < 3)) { //Is there a ball there at all?
+                    if ((colors1.blue > colors1.green && colors1.green > colors2.red) || //Checking if it's blue
+                            (colors2.blue > colors2.green && colors2.green > colors2.red)) {
+                        launchServo.setPosition(OPEN_LAUNCH_POS);
+                        sleep(1500);
+                    } else if ((colors1.red > colors1.green && colors1.green > colors1.blue) || //Checking if it's red
+                            (colors2.red > colors2.green && colors2.green > colors2.blue)) {
+                        launchServo.setPosition(OPEN_LAUNCH_POS);
+                        sleep(1500);
+                    } else { //Then it's yellow
+                        launchServo.setPosition(CLOSED_LAUNCH_POS);
+                        sleep(1500);
+                    }
+                }
+            }
         }
     }
 

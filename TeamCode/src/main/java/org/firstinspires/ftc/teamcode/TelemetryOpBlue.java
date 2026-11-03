@@ -89,7 +89,7 @@ public class TelemetryOpBlue extends OpMode {
         //Initialize threads
         threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));
         threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
-        threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, colorSensor2, launchServo));
+        threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, colorSensor2, launchServo, light1));
         threads[3] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
         threads[4] = new Thread(new Threads.GamepadLightingThread(timer));
     }
