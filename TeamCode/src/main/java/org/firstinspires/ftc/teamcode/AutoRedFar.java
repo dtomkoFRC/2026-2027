@@ -3,7 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
-import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_CLOSE_START;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FAR_START;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -29,7 +29,7 @@ public class AutoRedFar extends OpMode {
     public void init() {
         Scheduler.reset();
         follower = Constants.create(hardwareMap);
-        follower.setPose(poses.getPose(BLUE_CLOSE_START));
+        follower.setPose(poses.getPose(RED_FAR_START));
         follower.update();
 
         poses = new Poses(follower);
