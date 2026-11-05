@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.backend;
 
+import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
@@ -17,8 +18,7 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 public class AutoBlueClose extends OpMode {
 
     private Follower follower;
-    private Poses poses = new Poses(follower);
-
+    private Poses poses;
     private Command autoRoutine() {
         return sequential(
 
@@ -31,11 +31,13 @@ public class AutoBlueClose extends OpMode {
         follower = Constants.create(hardwareMap);
         follower.setPose(poses.getPose(BLUE_CLOSE_START));
         follower.update();
+
+        poses = new Poses(follower);
     }
 
     @Override
     public void start() {
-
+        schedule(autoRoutine());
     }
 
     @Override
