@@ -1,15 +1,22 @@
 package org.firstinspires.ftc.teamcode.backend;
 
+import static com.pedropathing.api.Paths.line;
+
 import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.pedropathing.paths.Path;
 
 import java.util.HashMap;
 
 public final class Poses {
     private final HashMap<PoseEnums, Pose>  poseMap = new HashMap<>();
     final PoseFactory p = PoseFactory.degrees();
+    private Follower follower;
 
-    public Poses() {
+    public Poses(Follower follower) {
+        this.follower = follower;
+
         poseMap.put(PoseEnums.TEST_START_POSE, p.of(144, 0, 90));
 
         //Shooting positions
@@ -27,5 +34,10 @@ public final class Poses {
 
     public Pose getPose(PoseEnums poseEnum) {
         return poseMap.get(poseEnum);
+    }
+
+    Path buildLine(PoseEnums targetPose) {
+        Pose currentPose = follower.pose();
+        return line(currentPose, getPose(targetPose)).linear(currentPose, getPose(targetPose));
     }
 }

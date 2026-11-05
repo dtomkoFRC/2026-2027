@@ -79,7 +79,7 @@ public class TelemetryOpBlue extends OpMode {
 
         follower = Constants.create(hardwareMap);
 
-        poses = new Poses();
+        poses = new Poses(follower);
 
         Threads.setGamepads(gamepad1, gamepad2);
 

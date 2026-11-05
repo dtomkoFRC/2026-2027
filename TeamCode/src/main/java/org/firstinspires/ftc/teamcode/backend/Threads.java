@@ -138,12 +138,12 @@ public class Threads {
                             if (gamepad1.dpad_right) {
                                 currentPose = follower.pose();
                                 if (currentPose.y() < 33) {
-                                    follower.follow(buildLine(PoseEnums.BLUE_SOUTH));
+                                    follower.follow(poses.buildLine(PoseEnums.BLUE_SOUTH));
                                 }
                             } else if (gamepad1.dpad_left) {
                                 currentPose = follower.pose();
                                 if (currentPose.y() > 95) {
-                                    follower.follow(buildLine(PoseEnums.BLUE_NORTH));
+                                    follower.follow(poses.buildLine(PoseEnums.BLUE_NORTH));
                                 }
                             }
                             break;
@@ -152,22 +152,18 @@ public class Threads {
                             if (gamepad1.dpad_left) {
                                 currentPose = follower.pose();
                                 if (currentPose.y() < 33) {
-                                    follower.follow(buildLine(PoseEnums.RED_SOUTH));
+                                    follower.follow(poses.buildLine(PoseEnums.RED_SOUTH));
                                 }
                             } else if (gamepad1.dpad_right) {
                                 currentPose = follower.pose();
                                 if (currentPose.y() > 95) {
-                                    follower.follow(buildLine(PoseEnums.RED_NORTH));
+                                    follower.follow(poses.buildLine(PoseEnums.RED_NORTH));
                                 }
                             }
                             break;
                     }
                 }
             }
-        }
-
-        private Path buildLine(PoseEnums targetPose) {
-            return line(currentPose, poses.getPose(targetPose)).linear(currentPose, poses.getPose(targetPose));
         }
     }
 
