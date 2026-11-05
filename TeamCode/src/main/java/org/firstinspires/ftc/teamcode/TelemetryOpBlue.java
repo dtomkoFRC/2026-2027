@@ -20,7 +20,7 @@ import org.firstinspires.ftc.teamcode.backend.AllianceColor;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.PoseEnums;
-import org.firstinspires.ftc.teamcode.backend.TeleOpPoses;
+import org.firstinspires.ftc.teamcode.backend.Poses;
 import org.firstinspires.ftc.teamcode.backend.Threads;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -47,7 +47,7 @@ public class TelemetryOpBlue extends OpMode {
     private Follower follower;
     @SuppressWarnings("FieldCanBeLocal")
     private Pose currentPose;
-    private TeleOpPoses poses;
+    private Poses poses;
     private boolean launchServoDb = false;
     private int launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
     NormalizedRGBA colors1;
@@ -79,7 +79,7 @@ public class TelemetryOpBlue extends OpMode {
 
         follower = Constants.create(hardwareMap);
 
-        poses = new TeleOpPoses();
+        poses = new Poses();
 
         Threads.setGamepads(gamepad1, gamepad2);
 

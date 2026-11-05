@@ -15,7 +15,7 @@ public class CommonCommands {
         this.outtakeMotor = outtakeMotor;
     }
     public Command startIntake = Command.build()
-            .setStart(() -> intakeMotor.setPower(0.7));
+            .setStart(() -> intakeMotor.setPower(1));
 
     public Command endIntake = Command.build()
             .setStart(() -> intakeMotor.setPower(0));
@@ -25,4 +25,6 @@ public class CommonCommands {
 
     public Command endOuttake = Command.build()
             .setStart(() -> outtakeMotor.setPower(0));
+
+
 }

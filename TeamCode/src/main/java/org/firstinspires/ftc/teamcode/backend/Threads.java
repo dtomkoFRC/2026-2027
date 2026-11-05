@@ -122,9 +122,9 @@ public class Threads {
         Follower follower;
         AllianceColor color;
         Pose currentPose;
-        TeleOpPoses poses;
+        Poses poses;
 
-        public PositionSolvingThread(Follower follower, AllianceColor color, TeleOpPoses poses) {
+        public PositionSolvingThread(Follower follower, AllianceColor color, Poses poses) {
             this.follower = follower;
             this.color = color;
             this.poses = poses;
