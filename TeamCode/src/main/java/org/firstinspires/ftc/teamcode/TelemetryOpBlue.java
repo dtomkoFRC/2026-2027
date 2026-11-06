@@ -11,6 +11,7 @@ import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -32,7 +33,7 @@ public class TelemetryOpBlue extends OpMode {
     //Motor declarations
     DcMotor intakeMotor;
     DcMotor upperIntakeMotor;
-    DcMotor outtakeMotor;
+    DcMotorEx outtakeMotor;
     Servo launchServo;
 
     //Sensor declarations
@@ -68,10 +69,11 @@ public class TelemetryOpBlue extends OpMode {
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
-        outtakeMotor = hardwareMap.get(DcMotor.class, "outtakeMotor");
+        outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         colorSensor1 = hardwareMap.get(RevColorSensorV3.class, "colorSensor1");
         colorSensor2 = hardwareMap.get(RevColorSensorV3.class, "colorSensor2");
+        limelight = hardwareMap.get(Limelight3A.class, "limelight");
         light1 = hardwareMap.get(Servo.class, "light1");
 
         HardwareConfig hardwareConfig = new HardwareConfig(upperIntakeMotor, outtakeMotor, colorSensor1, colorSensor2);
@@ -83,8 +85,8 @@ public class TelemetryOpBlue extends OpMode {
 
         Threads.setGamepads(gamepad1, gamepad2);
 
-//        limelight.pipelineSwitch(0);
-//        limelight.start();
+        limelight.pipelineSwitch(0);
+        limelight.start();
 
         //Initialize threads
         threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));

@@ -14,6 +14,7 @@ public class CommonCommands {
         this.intakeServo = intakeServo;
         this.outtakeMotor = outtakeMotor;
     }
+    
     public Command startIntake = Command.build()
             .setStart(() -> intakeMotor.setPower(1));
 

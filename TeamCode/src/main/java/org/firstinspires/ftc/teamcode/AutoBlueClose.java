@@ -14,7 +14,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import org.firstinspires.ftc.teamcode.backend.Poses;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-@Autonomous(name = "AutoBlueClose", group = "Autonomous")
+@Autonomous
 public class AutoBlueClose extends OpMode {
 
     private Follower follower;

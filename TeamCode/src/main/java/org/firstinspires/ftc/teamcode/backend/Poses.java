@@ -12,7 +12,7 @@ import java.util.HashMap;
 public final class Poses {
     private final HashMap<PoseEnums, Pose>  poseMap = new HashMap<>();
     final PoseFactory p = PoseFactory.degrees();
-    private Follower follower;
+    private final Follower follower;
 
     public Poses(Follower follower) {
         this.follower = follower;
@@ -28,15 +28,21 @@ public final class Poses {
         //Auto starts
         poseMap.put(PoseEnums.BLUE_CLOSE_START, p.of(79, 131, 270));
         poseMap.put(PoseEnums.BLUE_FAR_START, p.of(108, 131, 270));
-        poseMap.put(PoseEnums.RED_CLOSE_START, p.of(0, 72, 90));
-        poseMap.put(PoseEnums.RED_FAR_START, p.of(0, 43, 90));
+        poseMap.put(PoseEnums.RED_CLOSE_START, p.of(72, 0, 90));
+        poseMap.put(PoseEnums.RED_FAR_START, p.of(43, 0, 90));
+
+        //Auto move-to
+        poseMap.put(PoseEnums.BLUE_FLOWER_CLEAR, p.of(0, 0, 270));
+        poseMap.put(PoseEnums.RED_FLOWER_CLEAR, p.of(22, 32, 90));
+        poseMap.put(PoseEnums.BLUE_NORTH_CLOSE, p.of(0, 131, 270));
+        poseMap.put(PoseEnums.RED_SOUTH_CLOSE, p.of(72, 30, 90));
     }
 
     public Pose getPose(PoseEnums poseEnum) {
         return poseMap.get(poseEnum);
     }
 
-    Path buildLine(PoseEnums targetPose) {
+    public Path buildLine(PoseEnums targetPose) {
         Pose currentPose = follower.pose();
         return line(currentPose, getPose(targetPose)).linear(currentPose, getPose(targetPose));
     }
