@@ -2,8 +2,10 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FAR_START;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FLOWER_CLEAR;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -11,6 +13,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.Poses;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -21,7 +24,7 @@ public class AutoRedFar extends OpMode {
     private Poses poses;
     private Command autoRoutine() {
         return sequential(
-
+                follow(follower, poses.buildLine(RED_FLOWER_CLEAR))
         );
     }
 
@@ -48,6 +51,6 @@ public class AutoRedFar extends OpMode {
 
     @Override
     public void stop() {
-
+        OpModeStorage.setPose(follower.pose());
     }
 }

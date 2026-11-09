@@ -2,8 +2,11 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
+import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_CLOSE_START;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FLOWER_CLEAR;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_NORTH_CLOSE;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -11,6 +14,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.Poses;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -21,7 +25,8 @@ public class AutoBlueClose extends OpMode {
     private Poses poses;
     private Command autoRoutine() {
         return sequential(
-
+                follow(follower, poses.buildLine(BLUE_NORTH_CLOSE)),
+                follow(follower, poses.buildLine(BLUE_FLOWER_CLEAR))
         );
     }
 
@@ -48,6 +53,6 @@ public class AutoBlueClose extends OpMode {
 
     @Override
     public void stop() {
-
+        OpModeStorage.setPose(follower.pose());
     }
 }

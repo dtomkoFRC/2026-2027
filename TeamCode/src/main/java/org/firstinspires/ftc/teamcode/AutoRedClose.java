@@ -14,6 +14,7 @@ import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 
+import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.Poses;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
@@ -52,6 +53,6 @@ public class AutoRedClose extends OpMode {
 
     @Override
     public void stop() {
-
+        OpModeStorage.setPose(follower.pose());
     }
 }

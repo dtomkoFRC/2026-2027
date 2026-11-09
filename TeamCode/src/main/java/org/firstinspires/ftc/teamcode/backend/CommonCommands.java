@@ -1,17 +1,14 @@
 package org.firstinspires.ftc.teamcode.backend;
 
 import com.pedropathing.ivy.Command;
-import com.qualcomm.robotcore.hardware.CRServo;
 import com.qualcomm.robotcore.hardware.DcMotor;
 
 public class CommonCommands {
     private DcMotor intakeMotor;
-    private CRServo intakeServo;
     private DcMotor outtakeMotor;
 
-    public CommonCommands(DcMotor intakeMotor, CRServo intakeServo, DcMotor outtakeMotor) {
+    public CommonCommands(DcMotor intakeMotor, DcMotor outtakeMotor) {
         this.intakeMotor = intakeMotor;
-        this.intakeServo = intakeServo;
         this.outtakeMotor = outtakeMotor;
     }
     
