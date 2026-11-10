@@ -2,12 +2,13 @@ package org.firstinspires.ftc.teamcode.backend;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
 public class CommonCommands {
     private DcMotor intakeMotor;
-    private DcMotor outtakeMotor;
+    private DcMotorEx outtakeMotor;
 
-    public CommonCommands(DcMotor intakeMotor, DcMotor outtakeMotor) {
+    public CommonCommands(DcMotor intakeMotor, DcMotorEx outtakeMotor) {
         this.intakeMotor = intakeMotor;
         this.outtakeMotor = outtakeMotor;
     }
@@ -18,11 +19,13 @@ public class CommonCommands {
     public Command endIntake = Command.build()
             .setStart(() -> intakeMotor.setPower(0));
 
-    public Command startOuttake = Command.build()
-            .setStart(() -> outtakeMotor.setPower(0.6));
+    public Command startOuttake(double tps) {
+        return Command.build()
+                .setStart(() -> outtakeMotor.setVelocity(tps));
+    }
 
     public Command endOuttake = Command.build()
-            .setStart(() -> outtakeMotor.setPower(0));
+            .setStart(() -> outtakeMotor.setVelocity(0));
 
 
 }

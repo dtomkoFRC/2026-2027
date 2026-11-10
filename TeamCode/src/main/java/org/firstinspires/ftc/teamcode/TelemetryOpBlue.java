@@ -16,6 +16,7 @@ import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
@@ -124,41 +125,42 @@ public class TelemetryOpBlue extends OpMode {
 
         follower.update();
 
-        if (launchServoDb) {
-            if (launchServoDbTimer < 0) {
-                launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
-                launchServoDb = false;
-            } else {
-                launchServoDbTimer--;
-            }
-        }
+//        if (launchServoDb) {
+//            if (launchServoDbTimer < 0) {
+//                launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
+//                launchServoDb = false;
+//            } else {
+//                launchServoDbTimer--;
+//            }
+//        }
 
-        if ((gamepad1.y) && !launchServoDb) {
-            launchServoDb = true;
-            if (launchServo.getPosition() == OPEN_LAUNCH_POS) {
-                launchServo.setPosition(CLOSED_LAUNCH_POS);
-            } else {
-                launchServo.setPosition(OPEN_LAUNCH_POS);
-            }
-        }
+//        if ((gamepad1.y) && !launchServoDb) {
+//            launchServoDb = true;
+//            if (launchServo.getPosition() == OPEN_LAUNCH_POS) {
+//                launchServo.setPosition(CLOSED_LAUNCH_POS);
+//            } else {
+//                launchServo.setPosition(OPEN_LAUNCH_POS);
+//            }
+//        }
 
-        colors1 = colorSensor1.getNormalizedColors();
-        colors2 = colorSensor2.getNormalizedColors();
-
-        distance1 = colorSensor1.getDistance(DistanceUnit.CM);
-        distance2 = colorSensor2.getDistance(DistanceUnit.CM);
+//        colors1 = colorSensor1.getNormalizedColors();
+//        colors2 = colorSensor2.getNormalizedColors();
+//
+//        distance1 = colorSensor1.getDistance(DistanceUnit.CM);
+//        distance2 = colorSensor2.getDistance(DistanceUnit.CM);
 
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
-        telemetry.addData("RED_1", "%.3f", colors1.red);
-        telemetry.addData("GREEN_1", "%.3f", colors1.green);
-        telemetry.addData("BLUE_1", "%.3f", colors1.blue);
-        telemetry.addData("RED_2", "%.3f", colors2.red);
-        telemetry.addData("GREEN_2", "%.3f", colors2.green);
-        telemetry.addData("BLUE_2", "%.3f", colors2.blue);
-        telemetry.addData("DISTANCE_1", "%3.3f", distance1);
-        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
+//        telemetry.addData("RED_1", "%.3f", colors1.red);
+//        telemetry.addData("GREEN_1", "%.3f", colors1.green);
+//        telemetry.addData("BLUE_1", "%.3f", colors1.blue);
+//        telemetry.addData("RED_2", "%.3f", colors2.red);
+//        telemetry.addData("GREEN_2", "%.3f", colors2.green);
+//        telemetry.addData("BLUE_2", "%.3f", colors2.blue);
+//        telemetry.addData("DISTANCE_1", "%3.3f", distance1);
+//        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
+        telemetry.addData("FlywheelVelocity", outtakeMotor.getVelocity(AngleUnit.DEGREES) / 360 * 28);
     }
 
     @Override

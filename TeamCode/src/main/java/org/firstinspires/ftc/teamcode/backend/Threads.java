@@ -7,6 +7,7 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
@@ -42,8 +43,8 @@ public class Threads {
 
         public void run() {
             while (!hasStopped.get()) {
-                intakeMotor.setPower(gamepad1.left_trigger);
-                if (gamepad1.left_bumper) {
+                intakeMotor.setPower(gamepad2.left_trigger);
+                if (gamepad2.left_bumper) {
                     upperIntakeMotor.setPower(1);
                 } else {
                     upperIntakeMotor.setPower(0);
@@ -53,15 +54,24 @@ public class Threads {
     }
 
     public static class OuttakeThread implements Runnable {
-        DcMotor outtakeMotor;
+        DcMotorEx outtakeMotor;
 
-        public OuttakeThread(DcMotor outtakeMotor) {
+        public OuttakeThread(DcMotorEx outtakeMotor) {
             this.outtakeMotor = outtakeMotor;
         }
 
         public void run() {
             while (!hasStopped.get()) {
-                outtakeMotor.setPower(gamepad1.right_trigger);
+//                outtakeMotor.setPower(gamepad1.right_trigger);
+                  if (gamepad1.y) {
+                      outtakeMotor.setVelocity(2500);
+                  } else if (gamepad1.x) {
+                      outtakeMotor.setVelocity(1500);
+                  } else if (gamepad1.b) {
+                      outtakeMotor.setVelocity(750);
+                  } else {
+                      outtakeMotor.setVelocity(0);
+                  }
             }
         }
     }
@@ -191,8 +201,6 @@ public class Threads {
     private static void sleep(int milliseconds) {
         try {
             Thread.sleep(milliseconds);
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
+        } catch (InterruptedException ignored) {}
     }
 }
