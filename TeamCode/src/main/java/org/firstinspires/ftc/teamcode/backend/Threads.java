@@ -5,6 +5,8 @@ import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -194,6 +196,21 @@ public class Threads {
                     gamepad2.setLedColor(0, 128, 255, -1);
                     sleep(250);
                 }
+            }
+        }
+    }
+
+    public static class LimelightThread implements Runnable {
+        private Limelight3A limelight;
+        private LLResult result;
+
+        public LimelightThread(Limelight3A limelight) {
+            this.limelight = limelight;
+        }
+
+        public void run() {
+            while (!hasStopped.get()){
+                result = limelight.getLatestResult();
             }
         }
     }

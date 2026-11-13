@@ -32,9 +32,9 @@ public final class Poses {
         poseMap.put(PoseEnums.RED_FAR_START, p.of(43, 0, 90));
 
         //Auto move-to
-        poseMap.put(PoseEnums.BLUE_FLOWER_CLEAR, p.of(0, 0, 270));
+        poseMap.put(PoseEnums.BLUE_FLOWER_CLEAR, p.of(129, 100, 270));
         poseMap.put(PoseEnums.RED_FLOWER_CLEAR, p.of(22, 32, 90));
-        poseMap.put(PoseEnums.BLUE_NORTH_CLOSE, p.of(79, 0, 270));
+        poseMap.put(PoseEnums.BLUE_NORTH_CLOSE, p.of(79, 103, 270));
         poseMap.put(PoseEnums.RED_SOUTH_CLOSE, p.of(72, 30, 90));
     }
 

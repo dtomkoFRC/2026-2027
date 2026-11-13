@@ -1,8 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.LAUNCH_SERVO_DB_TIMER;
-import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -17,7 +15,6 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
@@ -35,6 +32,7 @@ public class TelemetryOpBlue extends OpMode {
     DcMotor intakeMotor;
     DcMotor upperIntakeMotor;
     DcMotorEx outtakeMotor;
+    DcMotor outtakeLaunch;
     Servo launchServo;
 
     //Sensor declarations
@@ -50,8 +48,6 @@ public class TelemetryOpBlue extends OpMode {
     @SuppressWarnings("FieldCanBeLocal")
     private Pose currentPose;
     private Poses poses;
-    private boolean launchServoDb = false;
-    private int launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
     NormalizedRGBA colors1;
     NormalizedRGBA colors2;
     double distance1;
@@ -71,6 +67,7 @@ public class TelemetryOpBlue extends OpMode {
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
         outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
+        outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         colorSensor1 = hardwareMap.get(RevColorSensorV3.class, "colorSensor1");
         colorSensor2 = hardwareMap.get(RevColorSensorV3.class, "colorSensor2");
@@ -124,6 +121,12 @@ public class TelemetryOpBlue extends OpMode {
         }
 
         follower.update();
+
+        if (gamepad1.right_trigger_pressed) {
+            outtakeLaunch.setPower(gamepad1.right_trigger);
+        } else {
+            outtakeLaunch.setPower(-gamepad1.left_trigger);
+        }
 
 //        if (launchServoDb) {
 //            if (launchServoDbTimer < 0) {
