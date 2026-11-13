@@ -106,6 +106,8 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void loop() {
+        follower.update();
+
         if (gamepad1.startWasPressed()) {
             follower.setPose(poses.getPose(PoseEnums.TEST_START_POSE));
         }
