@@ -124,8 +124,8 @@ public class TelemetryOpBlue extends OpMode {
 
         follower.update();
 
-        if (gamepad1.right_trigger_pressed) {
-            outtakeLaunch.setPower(gamepad1.right_trigger);
+        if (gamepad1.right_trigger_pressed) {//was gamepad1.right_trigger
+            outtakeLaunch.setPower(1);
         } else {
             outtakeLaunch.setPower(-gamepad1.left_trigger);
         }
