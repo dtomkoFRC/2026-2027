@@ -30,9 +30,6 @@ import java.util.List;
 
 @TeleOp(name = "TelemetryOpBlue", group = "OpMode")
 public class TelemetryOpBlue extends OpMode {
-    //Lynx modules
-    List<LynxModule> hubs = hardwareMap.getAll(LynxModule.class);
-
     //Motor declarations
     DcMotor intakeMotor;
     DcMotor upperIntakeMotor;
@@ -65,7 +62,9 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void init() {
-        //Enable bulk read mode (improves performance)
+        //Enables bulk read for better performance
+        List<LynxModule> hubs = hardwareMap.getAll(LynxModule.class);
+
         for (LynxModule hub : hubs) {
             hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
         }
