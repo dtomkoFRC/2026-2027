@@ -56,6 +56,7 @@ public class TelemetryOpBlue extends OpMode {
     double distance2;
 //    private final Thread[] threads = new Thread[0];
     private final ElapsedTime timer = new ElapsedTime();
+    double timeAtServoMoveMs = 0;
 
     //Constants
     private final AllianceColor ALLIANCE = BLUE;
@@ -163,22 +164,27 @@ public class TelemetryOpBlue extends OpMode {
         distance2 = colorSensor2.getDistance(CM);
 
         //Outtake servo
-        if ((distance1 < 4 || distance2 < 3)) { //Is there a ball there at all?
+        if ((distance1 < 4 || distance2 < 3) && timer.milliseconds() >= timeAtServoMoveMs + 1000) { //Is there a ball there at all, and has it been long enough?
             if ((colors1.blue > colors1.green && colors1.green > colors2.red) || //Checking if it's blue
                     (colors2.blue > colors2.green && colors2.green > colors2.red)) {
                 launchServo.setPosition(OPEN_LAUNCH_POS);
                 light1.setPosition(0.611);
-                light1.setPosition(0);
+                timeAtServoMoveMs = timer.milliseconds();
             } else if ((colors1.red > colors1.green && colors1.green > colors1.blue) || //Checking if it's red
                     (colors2.red > colors2.green && colors2.green > colors2.blue)) {
                 launchServo.setPosition(OPEN_LAUNCH_POS);
                 light1.setPosition(0.277);
-                light1.setPosition(0);
+                timeAtServoMoveMs = timer.milliseconds();
             } else { //Then it's yellow
                 launchServo.setPosition(CLOSED_LAUNCH_POS);
                 light1.setPosition(0.388);
-                light1.setPosition(0);
+                timeAtServoMoveMs = timer.milliseconds();
             }
+        }
+
+        //Reset color if 1000 ms have passed
+        if (timer.milliseconds() >= timeAtServoMoveMs + 1000) {
+            light1.setPosition(0);
         }
 
         //Movement Solver
@@ -241,6 +247,7 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
+        telemetry.addData("TIMER_MS", timer.milliseconds());
 //        telemetry.addData("RED_1", "%.3f", colors1.red);
 //        telemetry.addData("GREEN_1", "%.3f", colors1.green);
 //        telemetry.addData("BLUE_1", "%.3f", colors1.blue);
