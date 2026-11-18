@@ -1,10 +1,14 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.LAUNCH_SERVO_DB_TIMER;
+import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM;
+import static org.firstinspires.ftc.teamcode.backend.AllianceColor.BLUE;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -20,13 +24,14 @@ import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.PoseEnums;
 import org.firstinspires.ftc.teamcode.backend.Poses;
-import org.firstinspires.ftc.teamcode.backend.Threads;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.List;
 
 @TeleOp(name = "TelemetryOpBlue", group = "OpMode")
 public class TelemetryOpBlue extends OpMode {
+    //Lynx modules
+    List<LynxModule> hubs = hardwareMap.getAll(LynxModule.class);
 
     //Motor declarations
     DcMotor intakeMotor;
@@ -52,17 +57,18 @@ public class TelemetryOpBlue extends OpMode {
     NormalizedRGBA colors2;
     double distance1;
     double distance2;
-    private final Thread[] threads = new Thread[5];
+//    private final Thread[] threads = new Thread[0];
     private final ElapsedTime timer = new ElapsedTime();
 
-    //Atomic variables
-    private final AtomicReference<Boolean> hasStopped = new AtomicReference<>();
+    //Constants
+    private final AllianceColor ALLIANCE = BLUE;
 
     @Override
     public void init() {
-        hasStopped.set(false);
-
-        Threads.setVariables(hasStopped);
+        //Enable bulk read mode (improves performance)
+        for (LynxModule hub : hubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.AUTO);
+        }
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
@@ -81,17 +87,17 @@ public class TelemetryOpBlue extends OpMode {
 
         poses = new Poses(follower);
 
-        Threads.setGamepads(gamepad1, gamepad2);
+//        Threads.setGamepads(gamepad1, gamepad2);
 
         limelight.pipelineSwitch(0);
         limelight.start();
 
         //Initialize threads
-        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));
-        threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
-        threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, colorSensor2, launchServo, light1));
-        threads[3] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
-        threads[4] = new Thread(new Threads.GamepadLightingThread(timer));
+//        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));
+//        threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
+//        threads[2] = new Thread(new Threads.LaunchServoThread(colorSensor1, colorSensor2, launchServo, light1));
+//        threads[3] = new Thread(new Threads.PositionSolvingThread(follower, AllianceColor.BLUE, poses));
+//        threads[4] = new Thread(new Threads.GamepadLightingThread(timer));
     }
 
     @Override
@@ -99,13 +105,14 @@ public class TelemetryOpBlue extends OpMode {
         timer.reset();
         follower.setPose(OpModeStorage.getPose());
 
-        for (Thread thread : threads) {
-            thread.start();
-        }
+//        for (Thread thread : threads) {
+//            thread.start();
+//        }
     }
 
     @Override
     public void loop() {
+        //Movement
         follower.update();
 
         if (gamepad1.startWasPressed()) {
@@ -122,12 +129,90 @@ public class TelemetryOpBlue extends OpMode {
             follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
         }
 
-        follower.update();
+        //Intake
+        intakeMotor.setPower(gamepad2.left_trigger);
+        if (gamepad2.left_bumper) {
+            upperIntakeMotor.setPower(1);
+        } else {
+            upperIntakeMotor.setPower(0);
+        }
 
+        //Outtake
+        if (gamepad1.y) {
+            outtakeMotor.setVelocity(2500);
+        } else if (gamepad1.x) {
+            outtakeMotor.setVelocity(1500);
+        } else if (gamepad1.b) {
+            outtakeMotor.setVelocity(750);
+        } else {
+            outtakeMotor.setVelocity(0);
+        }
+
+        //Outtake launcher
         if (gamepad1.right_trigger_pressed) {//was gamepad1.right_trigger
             outtakeLaunch.setPower(1);
+        } else if (gamepad1.left_trigger_pressed){
+            outtakeLaunch.setPower(-1);
         } else {
-            outtakeLaunch.setPower(-gamepad1.left_trigger);
+            outtakeLaunch.setPower(0);
+        }
+
+        //Read of colors and distance from each sensor
+        colors1 = colorSensor1.getNormalizedColors();
+        colors2 = colorSensor2.getNormalizedColors();
+        distance1 = colorSensor1.getDistance(CM);
+        distance2 = colorSensor2.getDistance(CM);
+
+        //Outtake servo
+        if ((distance1 < 4 || distance2 < 3)) { //Is there a ball there at all?
+            if ((colors1.blue > colors1.green && colors1.green > colors2.red) || //Checking if it's blue
+                    (colors2.blue > colors2.green && colors2.green > colors2.red)) {
+                launchServo.setPosition(OPEN_LAUNCH_POS);
+                light1.setPosition(0.611);
+                light1.setPosition(0);
+            } else if ((colors1.red > colors1.green && colors1.green > colors1.blue) || //Checking if it's red
+                    (colors2.red > colors2.green && colors2.green > colors2.blue)) {
+                launchServo.setPosition(OPEN_LAUNCH_POS);
+                light1.setPosition(0.277);
+                light1.setPosition(0);
+            } else { //Then it's yellow
+                launchServo.setPosition(CLOSED_LAUNCH_POS);
+                light1.setPosition(0.388);
+                light1.setPosition(0);
+            }
+        }
+
+        //Movement Solver
+        if (!follower.following()) {
+            switch (ALLIANCE) {
+                case BLUE:
+                    if (gamepad1.dpad_right) {
+                        currentPose = follower.pose();
+                        if (currentPose.y() < 33) {
+                            follower.follow(poses.buildLine(PoseEnums.BLUE_SOUTH));
+                        }
+                    } else if (gamepad1.dpad_left) {
+                        currentPose = follower.pose();
+                        if (currentPose.y() > 95) {
+                            follower.follow(poses.buildLine(PoseEnums.BLUE_NORTH));
+                        }
+                    }
+                    break;
+
+                case RED:
+                    if (gamepad1.dpad_left) {
+                        currentPose = follower.pose();
+                        if (currentPose.y() < 33) {
+                            follower.follow(poses.buildLine(PoseEnums.RED_SOUTH));
+                        }
+                    } else if (gamepad1.dpad_right) {
+                        currentPose = follower.pose();
+                        if (currentPose.y() > 95) {
+                            follower.follow(poses.buildLine(PoseEnums.RED_NORTH));
+                        }
+                    }
+                    break;
+            }
         }
 
 //        if (launchServoDb) {
@@ -170,10 +255,10 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void stop() {
-        hasStopped.set(true);
-
-        for (Thread thread : threads) {
-            thread.interrupt();
-        }
+//        hasStopped.set(true);
+//
+//        for (Thread thread : threads) {
+//            thread.interrupt();
+//        }
     }
 }
