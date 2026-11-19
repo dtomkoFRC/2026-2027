@@ -33,11 +33,20 @@ public final class HardwareConfig {
     private final PIDFCoefficients pidfOuttake = new PIDFCoefficients();
     private final double[] pidfOuttakeArray = {1.1, 0, 0, 11};
 
+    //TeleOp constructor that uses color sensors
     public HardwareConfig(DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, RevColorSensorV3 colorSensor1, RevColorSensorV3 colorSensor2) {
         this.upperIntakeMotor = upperIntakeMotor;
         this.outtakeMotor = outtakeMotor;
         this.colorSensor1 = colorSensor1;
         this.colorSensor2 = colorSensor2;
+    }
+
+    //Auto constructor that doesn't use color sensors
+    public HardwareConfig(DcMotor upperIntakeMotor, DcMotorEx outtakeMotor) {
+        this.upperIntakeMotor = upperIntakeMotor;
+        this.outtakeMotor = outtakeMotor;
+        this.colorSensor1 = null;
+        this.colorSensor2 = null;
     }
 
     public void applyConfig() {
@@ -49,7 +58,9 @@ public final class HardwareConfig {
         pidfOuttake.d = pidfOuttakeArray[2];
         pidfOuttake.f = pidfOuttakeArray[3];
         outtakeMotor.setPIDFCoefficients(RUN_USING_ENCODER, pidfOuttake);
-        colorSensor1.enableLed(colorSensor1Led);
-        colorSensor2.enableLed(colorSensor2Led);
+        if (colorSensor1 != null && colorSensor2 != null) {
+            colorSensor1.enableLed(colorSensor1Led);
+            colorSensor2.enableLed(colorSensor2Led);
+        }
     }
 }

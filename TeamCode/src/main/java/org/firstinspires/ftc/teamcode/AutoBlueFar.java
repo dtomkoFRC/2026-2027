@@ -4,6 +4,9 @@ import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_FAR_VELOCITY;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_FIRE_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FAR_START;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FLOWER_CLEAR;
 
@@ -12,18 +15,34 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorEx;
 
+import org.firstinspires.ftc.teamcode.backend.CommonCommands;
+import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.Poses;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @Autonomous
 public class AutoBlueFar extends OpMode {
+    //Motors
+    private DcMotor intakeMotor;
+    private DcMotor upperIntakeMotor;
+    private DcMotorEx outtakeMotor;
+    private DcMotor outtakeLaunch;
 
+    //Variables
     private Follower follower;
     private Poses poses;
+    private CommonCommands commands;
+    private HardwareConfig config;
+
     private Command autoRoutine() {
         return sequential(
+                commands.startOuttake(AUTO_FAR_VELOCITY),
+                commands.fireOuttake(TIME_TO_FIRE_AUTO),
+                commands.endOuttake,
                 follow(follower, poses.buildLine(BLUE_FLOWER_CLEAR))
         );
     }
@@ -36,6 +55,16 @@ public class AutoBlueFar extends OpMode {
         follower.update();
 
         poses = new Poses(follower);
+
+        intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
+        upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
+        outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
+        outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
+
+        config = new HardwareConfig(upperIntakeMotor, outtakeMotor);
+        config.applyConfig();
+
+        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch);
     }
 
     @Override
