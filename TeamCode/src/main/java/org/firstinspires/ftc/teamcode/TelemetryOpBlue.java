@@ -80,7 +80,7 @@ public class TelemetryOpBlue extends OpMode {
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         light1 = hardwareMap.get(Servo.class, "light1");
 
-        HardwareConfig hardwareConfig = new HardwareConfig(upperIntakeMotor, outtakeMotor, colorSensor1, colorSensor2);
+        HardwareConfig hardwareConfig = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch, colorSensor1, colorSensor2);
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -151,8 +151,8 @@ public class TelemetryOpBlue extends OpMode {
         //Outtake launcher
         if (gamepad1.right_trigger_pressed) {//was gamepad1.right_trigger
             outtakeLaunch.setPower(1);
-        } else if (gamepad1.left_trigger_pressed){
-            outtakeLaunch.setPower(-1);
+//        } else if (gamepad1.left_trigger_pressed){
+//            outtakeLaunch.setPower(-1);
         } else {
             outtakeLaunch.setPower(0);
         }
@@ -220,6 +220,8 @@ public class TelemetryOpBlue extends OpMode {
             }
         }
 
+
+
 //        if (launchServoDb) {
 //            if (launchServoDbTimer < 0) {
 //                launchServoDbTimer = LAUNCH_SERVO_DB_TIMER;
@@ -244,6 +246,7 @@ public class TelemetryOpBlue extends OpMode {
 //        distance1 = colorSensor1.getDistance(DistanceUnit.CM);
 //        distance2 = colorSensor2.getDistance(DistanceUnit.CM);
 
+        //Telemetry
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));

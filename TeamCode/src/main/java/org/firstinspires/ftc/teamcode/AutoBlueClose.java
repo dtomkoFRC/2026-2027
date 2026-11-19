@@ -62,7 +62,7 @@ public class AutoBlueClose extends OpMode {
         outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
         outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
 
-        config = new HardwareConfig(upperIntakeMotor, outtakeMotor);
+        config = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch);
         config.applyConfig();
 
         commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch);
