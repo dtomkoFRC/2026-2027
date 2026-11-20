@@ -20,6 +20,7 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
+import org.firstinspires.ftc.teamcode.backend.CameraTurretController;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.PoseEnums;
@@ -48,6 +49,7 @@ public class TelemetryOpBlue extends OpMode {
 
     //Variables
     private Follower follower;
+    private CameraTurretController camControl;
     Pose currentPose;
     private Poses poses;
     NormalizedRGBA colors1;
@@ -91,10 +93,8 @@ public class TelemetryOpBlue extends OpMode {
 
 //        Threads.setGamepads(gamepad1, gamepad2);
 
-        turretServo.setDirection(Servo.Direction.FORWARD);
-
-        limelight.pipelineSwitch(0);
-        limelight.start();
+        camControl = new CameraTurretController(limelight, turretServo, follower);
+        camControl.init();
 
         //Initialize threads
 //        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));
@@ -133,10 +133,19 @@ public class TelemetryOpBlue extends OpMode {
             follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x); // gamepad stick directions
         }
 
+        double[] camAngles = camControl.execute();
+
         //Intake
-        intakeMotor.setPower(gamepad2.left_trigger);
-        if (gamepad2.left_bumper) {
+        if (gamepad2.right_trigger_pressed) {
+            intakeMotor.setPower(gamepad2.right_trigger);
+        } else {
+            intakeMotor.setPower(-gamepad2.left_trigger);
+        }
+
+        if (gamepad2.right_bumper) {
             upperIntakeMotor.setPower(1);
+        } else if (gamepad2.left_bumper) {
+            upperIntakeMotor.setPower(-1);
         } else {
             upperIntakeMotor.setPower(0);
         }
@@ -263,6 +272,8 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
         telemetry.addData("TIMER_MS", timer.milliseconds());
         telemetry.addData("TURRET_POS", turretPos);
+        telemetry.addData("tX", camAngles[0]);
+        telemetry.addData("tY", camAngles[1]);
 //        telemetry.addData("RED_1", "%.3f", colors1.red);
 //        telemetry.addData("GREEN_1", "%.3f", colors1.green);
 //        telemetry.addData("BLUE_1", "%.3f", colors1.blue);
