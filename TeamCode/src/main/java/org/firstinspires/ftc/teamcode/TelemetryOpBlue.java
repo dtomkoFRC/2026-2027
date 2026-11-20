@@ -36,6 +36,7 @@ public class TelemetryOpBlue extends OpMode {
     DcMotorEx outtakeMotor;
     DcMotor outtakeLaunch;
     Servo launchServo;
+    Servo turretServo;
 
     //Sensor declarations
     Limelight3A limelight;
@@ -45,10 +46,9 @@ public class TelemetryOpBlue extends OpMode {
     //Light declarations
     Servo light1;
 
-    //Variable declarations
+    //Variables
     private Follower follower;
-    @SuppressWarnings("FieldCanBeLocal")
-    private Pose currentPose;
+    Pose currentPose;
     private Poses poses;
     NormalizedRGBA colors1;
     NormalizedRGBA colors2;
@@ -57,6 +57,7 @@ public class TelemetryOpBlue extends OpMode {
 //    private final Thread[] threads = new Thread[0];
     private final ElapsedTime timer = new ElapsedTime();
     double timeAtServoMoveMs = 0;
+    double turretPos = 0;
 
     //Constants
     private final AllianceColor ALLIANCE = BLUE;
@@ -75,12 +76,13 @@ public class TelemetryOpBlue extends OpMode {
         outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
         outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
+        turretServo = hardwareMap.get(Servo.class, "turretServo");
         colorSensor1 = hardwareMap.get(RevColorSensorV3.class, "colorSensor1");
         colorSensor2 = hardwareMap.get(RevColorSensorV3.class, "colorSensor2");
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
         light1 = hardwareMap.get(Servo.class, "light1");
 
-        HardwareConfig hardwareConfig = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch, colorSensor1, colorSensor2);
+        HardwareConfig hardwareConfig = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch, turretServo, colorSensor1, colorSensor2);
         hardwareConfig.applyConfig();
 
         follower = Constants.create(hardwareMap);
@@ -88,6 +90,8 @@ public class TelemetryOpBlue extends OpMode {
         poses = new Poses(follower);
 
 //        Threads.setGamepads(gamepad1, gamepad2);
+
+        turretServo.setDirection(Servo.Direction.FORWARD);
 
         limelight.pipelineSwitch(0);
         limelight.start();
@@ -220,7 +224,14 @@ public class TelemetryOpBlue extends OpMode {
             }
         }
 
+        //Manual turret control
+        if (gamepad1.dpad_up) {
+            turretPos += 0.001;
+        } else if (gamepad1.dpad_down) {
+            turretPos -= 0.001;
+        }
 
+        turretServo.setPosition(turretPos);
 
 //        if (launchServoDb) {
 //            if (launchServoDbTimer < 0) {
@@ -251,6 +262,7 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
         telemetry.addData("TIMER_MS", timer.milliseconds());
+        telemetry.addData("TURRET_POS", turretPos);
 //        telemetry.addData("RED_1", "%.3f", colors1.red);
 //        telemetry.addData("GREEN_1", "%.3f", colors1.green);
 //        telemetry.addData("BLUE_1", "%.3f", colors1.blue);
