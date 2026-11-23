@@ -270,7 +270,8 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
-        telemetry.addData("TIMER_MS", timer.milliseconds());
+        telemetry.addData("TIMER_MS", "%d", timer.milliseconds());
+        telemetry.addData("TIME_AT_SERVO_MOVE","&d", timeAtServoMoveMs);
         telemetry.addData("TURRET_POS", turretPos);
         telemetry.addData("tX", camAngles[0]);
         telemetry.addData("tY", camAngles[1]);
@@ -280,8 +281,8 @@ public class TelemetryOpBlue extends OpMode {
 //        telemetry.addData("RED_2", "%.3f", colors2.red);
 //        telemetry.addData("GREEN_2", "%.3f", colors2.green);
 //        telemetry.addData("BLUE_2", "%.3f", colors2.blue);
-//        telemetry.addData("DISTANCE_1", "%3.3f", distance1);
-//        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
+        telemetry.addData("DISTANCE_1", "%3.3f", distance1);
+        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
         telemetry.addData("FlywheelVelocity", outtakeMotor.getVelocity(AngleUnit.DEGREES) / 360 * 28);
     }
 
