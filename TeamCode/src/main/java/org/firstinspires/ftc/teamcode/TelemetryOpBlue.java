@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode;
 import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM;
 import static org.firstinspires.ftc.teamcode.backend.AllianceColor.BLUE;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.LAUNCH_SERVO_DB_TIMER;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
 
 import com.pedropathing.follower.Follower;
@@ -177,27 +178,34 @@ public class TelemetryOpBlue extends OpMode {
         distance2 = colorSensor2.getDistance(CM);
 
         //Outtake servo
-        if ((distance1 < 4 || distance2 < 3) && timer.milliseconds() >= timeAtServoMoveMs + 1000) { //Is there a ball there at all, and has it been long enough?
-            if ((colors1.blue > colors1.green && colors1.green > colors2.red) || //Checking if it's blue
-                    (colors2.blue > colors2.green && colors2.green > colors2.red)) {
-                launchServo.setPosition(OPEN_LAUNCH_POS);
-                light1.setPosition(0.611);
-                timeAtServoMoveMs = timer.milliseconds();
-            } else if ((colors1.red > colors1.green && colors1.green > colors1.blue) || //Checking if it's red
-                    (colors2.red > colors2.green && colors2.green > colors2.blue)) {
-                launchServo.setPosition(OPEN_LAUNCH_POS);
-                light1.setPosition(0.277);
-                timeAtServoMoveMs = timer.milliseconds();
-            } else { //Then it's yellow
-                launchServo.setPosition(CLOSED_LAUNCH_POS);
-                light1.setPosition(0.388);
-                timeAtServoMoveMs = timer.milliseconds();
-            }
-        }
+//        if ((distance1 < 4 || distance2 < 3) && timer.milliseconds() >= timeAtServoMoveMs + 1000) { //Is there a ball there at all, and has it been long enough?
+//            if ((colors1.blue > colors1.green && colors1.green > colors2.red) || //Checking if it's blue
+//                    (colors2.blue > colors2.green && colors2.green > colors2.red)) {
+//                launchServo.setPosition(OPEN_LAUNCH_POS);
+//                light1.setPosition(0.611);
+//                timeAtServoMoveMs = timer.milliseconds();
+//            } else if ((colors1.red > colors1.green && colors1.green > colors1.blue) || //Checking if it's red
+//                    (colors2.red > colors2.green && colors2.green > colors2.blue)) {
+//                launchServo.setPosition(OPEN_LAUNCH_POS);
+//                light1.setPosition(0.277);
+//                timeAtServoMoveMs = timer.milliseconds();
+//            } else { //Then it's yellow
+//                launchServo.setPosition(CLOSED_LAUNCH_POS);
+//                light1.setPosition(0.388);
+//                timeAtServoMoveMs = timer.milliseconds();
+//            }
+//        }
 
         //Reset color if 1000 ms have passed
-        if (timer.milliseconds() >= timeAtServoMoveMs + 1000) {
-            light1.setPosition(0);
+//        if (timer.milliseconds() >= timeAtServoMoveMs + 1000) {
+//            light1.setPosition(0);
+//        }
+
+        if (distance1 < 1.5 && distance2 < 2.5 && timer.milliseconds() >= timeAtServoMoveMs) {
+            launchServo.setPosition(OPEN_LAUNCH_POS);
+            timeAtServoMoveMs = timer.milliseconds() + 3000;
+        } else if (launchServo.getPosition() == OPEN_LAUNCH_POS && timer.milliseconds() >= timeAtServoMoveMs) {
+            launchServo.setPosition(CLOSED_LAUNCH_POS);
         }
 
         //Movement Solver
@@ -270,8 +278,8 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("X", currentPose.x());
         telemetry.addData("Y", currentPose.y());
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
-        telemetry.addData("TIMER_MS", "%d", timer.milliseconds());
-        telemetry.addData("TIME_AT_SERVO_MOVE","&d", timeAtServoMoveMs);
+        telemetry.addData("TIMER_MS", timer.milliseconds());
+        telemetry.addData("TIME_AT_SERVO_MOVE", timeAtServoMoveMs);
         telemetry.addData("TURRET_POS", turretPos);
         telemetry.addData("tX", camAngles[0]);
         telemetry.addData("tY", camAngles[1]);

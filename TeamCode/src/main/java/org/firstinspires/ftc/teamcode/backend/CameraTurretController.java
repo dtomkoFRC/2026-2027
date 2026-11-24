@@ -1,18 +1,17 @@
 package org.firstinspires.ftc.teamcode.backend;
 
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_MAX_ROTATION;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_MOVEMENT_PER_FRAME;
+
 import com.pedropathing.follower.Follower;
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.Servo;
-
 public class CameraTurretController {
     //Variables
-    private Limelight3A limelight;
-    private Servo turretServo;
-    private Follower follower;
-
-    //Constants
-    private final double SERVO_MOVEMENT_PER_QUARTER_ROTATION = 0.244;
+    private final Limelight3A limelight;
+    private final Servo turretServo;
+    private final Follower follower;
 
     public CameraTurretController(Limelight3A limelight, Servo turretServo, Follower follower) {
         this.limelight = limelight;
@@ -28,6 +27,12 @@ public class CameraTurretController {
     public double[] execute() {
         LLResult result = limelight.getLatestResult();
 
-        return new double[]{result.getTx(), result.getTy()};
+        if (result.getTx() > 5) {
+            turretServo.setPosition(Math.min(turretServo.getPosition() + SERVO_MOVEMENT_PER_FRAME, SERVO_MAX_ROTATION)); //Move it 0.01 every frame
+        } else if (result.getTx() < 5) {
+            turretServo.setPosition(Math.max(turretServo.getPosition() - SERVO_MOVEMENT_PER_FRAME, 0)); //Move it -0.01 every frame
+        }
+
+        return new double[] {result.getTx(), result.getTy()};
     }
 }
