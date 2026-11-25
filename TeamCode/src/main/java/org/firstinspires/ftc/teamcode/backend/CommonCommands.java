@@ -1,9 +1,13 @@
 package org.firstinspires.ftc.teamcode.backend;
 
+import android.telecom.TelecomManager;
+
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.ElapsedTime;
+
+import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class CommonCommands {
     private DcMotor intakeMotor;
@@ -19,33 +23,40 @@ public class CommonCommands {
     }
     
     public Command startIntake = Command.build()
-            .setStart(() -> intakeMotor.setPower(1));
+            .setStart(() -> intakeMotor.setPower(1))
+            .setDone(() -> true);
 
     public Command endIntake = Command.build()
-            .setStart(() -> intakeMotor.setPower(0));
+            .setStart(() -> intakeMotor.setPower(0))
+            .setDone(() -> true);
 
     public Command startOuttake(double tps) {
         return Command.build()
-                .setStart(() -> outtakeMotor.setVelocity(tps));
+                .setStart(() -> outtakeMotor.setVelocity(tps))
+                .setDone(() -> true);
     }
 
     public Command endOuttake = Command.build()
-            .setStart(() -> outtakeMotor.setVelocity(0));
+            .setStart(() -> outtakeMotor.setVelocity(0))
+            .setDone(() -> true);
 
-    public Command fireOuttake(double ms) {
-        ElapsedTime timer = new ElapsedTime();
+    public Command startFiring(double ms, Telemetry telemetry) {
         return Command.build()
                 .setStart(() -> {
                     intakeMotor.setPower(1);
                     upperIntakeMotor.setPower(1);
                     outtakeLaunch.setPower(1);
-                    timer.reset();
                 })
-                .setDone(() -> timer.milliseconds() >= ms)
-                .setEnd(endCondition -> {
+                .setDone(() -> true);
+    }
+
+    public Command endFiring() {
+        return Command.build()
+                .setStart(() -> {
                     intakeMotor.setPower(0);
                     upperIntakeMotor.setPower(0);
                     outtakeLaunch.setPower(0);
-                });
+                })
+                .setDone(() -> true);
     }
 }

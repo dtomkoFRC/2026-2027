@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
+import static com.pedropathing.ivy.commands.Commands.waitMs;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -44,7 +45,9 @@ public class AutoRedClose extends OpMode {
     private Command autoRoutine() {
         return sequential(
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
-                commands.fireOuttake(TIME_TO_FIRE_AUTO),
+                commands.startFiring(TIME_TO_FIRE_AUTO, telemetry),
+                waitMs(5000),
+                commands.endFiring(),
                 commands.endOuttake,
                 follow(follower, poses.buildLine(RED_SOUTH_CLOSE)),
                 follow(follower, poses.buildLine(RED_FLOWER_CLEAR))
@@ -53,19 +56,12 @@ public class AutoRedClose extends OpMode {
 
     @Override
     public void init() {
-        Scheduler.reset();
         follower = Constants.create(hardwareMap);
+        follower.update();
+        poses = new Poses(follower);
+
+        Scheduler.reset();
         follower.setPose(poses.getPose(RED_CLOSE_START));
-        follower.update();
-
-        poses = new Poses(follower);
-
-        Scheduler.reset();
-        follower = Constants.create(hardwareMap);
-        follower.setPose(poses.getPose(BLUE_CLOSE_START));
-        follower.update();
-
-        poses = new Poses(follower);
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");

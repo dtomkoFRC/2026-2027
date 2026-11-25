@@ -60,7 +60,6 @@ public class TelemetryOpBlue extends OpMode {
 //    private final Thread[] threads = new Thread[0];
     private final ElapsedTime timer = new ElapsedTime();
     double timeAtServoMoveMs = 0;
-    double turretPos = 0;
 
     //Constants
     private final AllianceColor ALLIANCE = BLUE;
@@ -153,11 +152,11 @@ public class TelemetryOpBlue extends OpMode {
 
         //Outtake
         if (gamepad1.y) {
-            outtakeMotor.setVelocity(2500);
-        } else if (gamepad1.x) {
-            outtakeMotor.setVelocity(1500);
-        } else if (gamepad1.b) {
-            outtakeMotor.setVelocity(750);
+            outtakeMotor.setVelocity(1776);
+//        } else if (gamepad1.x) {
+//            outtakeMotor.setVelocity(1500);
+//        } else if (gamepad1.b) {
+//            outtakeMotor.setVelocity(750);
         } else {
             outtakeMotor.setVelocity(0);
         }
@@ -201,11 +200,21 @@ public class TelemetryOpBlue extends OpMode {
 //            light1.setPosition(0);
 //        }
 
-        if (distance1 < 1.5 && distance2 < 2.5 && timer.milliseconds() >= timeAtServoMoveMs) {
-            launchServo.setPosition(OPEN_LAUNCH_POS);
-            timeAtServoMoveMs = timer.milliseconds() + 3000;
-        } else if (launchServo.getPosition() == OPEN_LAUNCH_POS && timer.milliseconds() >= timeAtServoMoveMs) {
-            launchServo.setPosition(CLOSED_LAUNCH_POS);
+//        if (distance1 < 1.5 && distance2 < 2.5 && timer.milliseconds() >= timeAtServoMoveMs) {
+//            launchServo.setPosition(OPEN_LAUNCH_POS);
+//            timeAtServoMoveMs = timer.milliseconds() + 3000;
+//        } else if (launchServo.getPosition() == OPEN_LAUNCH_POS && timer.milliseconds() >= timeAtServoMoveMs) {
+//            launchServo.setPosition(CLOSED_LAUNCH_POS);
+//        }
+
+        if (gamepad1.dpad_up && timer.milliseconds() >= timeAtServoMoveMs) {
+            if (launchServo.getPosition() == CLOSED_LAUNCH_POS) {
+                launchServo.setPosition(OPEN_LAUNCH_POS);
+            } else {
+                launchServo.setPosition(CLOSED_LAUNCH_POS);
+            }
+
+            timeAtServoMoveMs = timer.milliseconds() + 300;
         }
 
         //Movement Solver
@@ -242,13 +251,11 @@ public class TelemetryOpBlue extends OpMode {
         }
 
         //Manual turret control
-        if (gamepad1.dpad_up) {
-            turretPos += 0.001;
-        } else if (gamepad1.dpad_down) {
-            turretPos -= 0.001;
-        }
-
-        turretServo.setPosition(turretPos);
+//        if (gamepad1.dpad_up) {
+//            turretPos += 0.001;
+//        } else if (gamepad1.dpad_down) {
+//            turretPos -= 0.001;
+//        }
 
 //        if (launchServoDb) {
 //            if (launchServoDbTimer < 0) {
@@ -280,7 +287,7 @@ public class TelemetryOpBlue extends OpMode {
         telemetry.addData("HEADING", Math.toDegrees(currentPose.heading()));
         telemetry.addData("TIMER_MS", timer.milliseconds());
         telemetry.addData("TIME_AT_SERVO_MOVE", timeAtServoMoveMs);
-        telemetry.addData("TURRET_POS", turretPos);
+        telemetry.addData("TURRET_POS", turretServo.getPosition());
         telemetry.addData("tX", camAngles[0]);
         telemetry.addData("tY", camAngles[1]);
 //        telemetry.addData("RED_1", "%.3f", colors1.red);

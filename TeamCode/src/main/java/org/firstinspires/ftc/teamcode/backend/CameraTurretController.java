@@ -27,9 +27,11 @@ public class CameraTurretController {
     public double[] execute() {
         LLResult result = limelight.getLatestResult();
 
-        if (result.getTx() > 5) {
+        //If more than 10 turn
+        //Less than -10, also turn
+        if (result.getTx() > 10) {
             turretServo.setPosition(Math.min(turretServo.getPosition() + SERVO_MOVEMENT_PER_FRAME, SERVO_MAX_ROTATION)); //Move it 0.01 every frame
-        } else if (result.getTx() < 5) {
+        } else if (result.getTx() < -10) {
             turretServo.setPosition(Math.max(turretServo.getPosition() - SERVO_MOVEMENT_PER_FRAME, 0)); //Move it -0.01 every frame
         }
 

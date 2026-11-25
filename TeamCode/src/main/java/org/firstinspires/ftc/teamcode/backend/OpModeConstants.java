@@ -8,11 +8,11 @@ public final class OpModeConstants {
 
     //Outtake
     public static final int TIME_TO_FIRE_AUTO = 5000;
-    public static final int AUTO_CLOSE_VELOCITY = 1500;
-    public static final int AUTO_FAR_VELOCITY = 1500;
+    public static final int AUTO_CLOSE_VELOCITY = 1776;
+    public static final int AUTO_FAR_VELOCITY = 1000;
 
     //Camera & Turret
     public static final double SERVO_MOVEMENT_PER_QUARTER_ROTATION = 0.244;
-    public static final double SERVO_MOVEMENT_PER_FRAME = 0.01;
+    public static final double SERVO_MOVEMENT_PER_FRAME = 0.003;
     public static final double SERVO_MAX_ROTATION = 0.41;
 }
