@@ -8,8 +8,10 @@ import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_FIRE_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_CLOSE_START;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_EAST_WALL;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FLOWER_CLEAR;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_NORTH_CLOSE;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_PARK;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -46,12 +48,14 @@ public class AutoBlueClose extends OpMode {
         return sequential(
                 commands.lockOuttakeServos,
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
+                waitMs(3000),
                 commands.startFiring(TIME_TO_FIRE_AUTO, telemetry),
-                waitMs(5000),
+                waitMs(3000),
                 commands.endFiring(),
                 commands.endOuttake,
                 follow(follower, poses.buildLine(BLUE_NORTH_CLOSE)),
-                follow(follower, poses.buildLine(BLUE_FLOWER_CLEAR))
+                follow(follower, poses.buildLine(BLUE_EAST_WALL)),
+                follow(follower, poses.buildLine(BLUE_PARK))
         );
     }
 

@@ -35,7 +35,13 @@ public final class Poses {
         poseMap.put(PoseEnums.BLUE_FLOWER_CLEAR, p.of(129, 100, 270));
         poseMap.put(PoseEnums.RED_FLOWER_CLEAR, p.of(18, 29, 90));
         poseMap.put(PoseEnums.BLUE_NORTH_CLOSE, p.of(79, 103, 270));
-        poseMap.put(PoseEnums.RED_SOUTH_CLOSE, p.of(72, 30, 90));
+        poseMap.put(PoseEnums.RED_SOUTH_CLOSE, p.of(72, 28, 90));
+
+        poseMap.put(PoseEnums.BLUE_EAST_WALL, p.of(124, 103, 270));
+        poseMap.put(PoseEnums.RED_WEST_WALL, p.of(25, 28, 90));
+
+        poseMap.put(PoseEnums.BLUE_PARK, p.of(131, 15, 270));
+        poseMap.put(PoseEnums.RED_PARK, p.of(19, 113, 90));
     }
 
     public Pose getPose(PoseEnums poseEnum) {

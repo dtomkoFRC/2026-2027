@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM;
 import static org.firstinspires.ftc.teamcode.backend.AllianceColor.BLUE;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.LAUNCH_SERVO_DB_TIMER;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
@@ -152,7 +153,7 @@ public class TelemetryOpBlue extends OpMode {
 
         //Outtake
         if (gamepad1.y) {
-            outtakeMotor.setVelocity(1776);
+            outtakeMotor.setVelocity(AUTO_CLOSE_VELOCITY);
 //        } else if (gamepad1.x) {
 //            outtakeMotor.setVelocity(1500);
 //        } else if (gamepad1.b) {

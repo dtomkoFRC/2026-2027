@@ -17,4 +17,8 @@ public enum PoseEnums {
     RED_FLOWER_CLEAR,
     BLUE_NORTH_CLOSE,
     RED_SOUTH_CLOSE,
+    BLUE_EAST_WALL,
+    RED_WEST_WALL,
+    BLUE_PARK,
+    RED_PARK
 }

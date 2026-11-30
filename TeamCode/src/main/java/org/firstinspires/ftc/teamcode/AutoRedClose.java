@@ -10,7 +10,9 @@ import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_FIR
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_CLOSE_START;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_CLOSE_START;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FLOWER_CLEAR;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_PARK;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_SOUTH_CLOSE;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_WEST_WALL;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -47,12 +49,14 @@ public class AutoRedClose extends OpMode {
         return sequential(
                 commands.lockOuttakeServos,
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
+                waitMs(3000),
                 commands.startFiring(TIME_TO_FIRE_AUTO, telemetry),
-                waitMs(5000),
+                waitMs(3000),
                 commands.endFiring(),
                 commands.endOuttake,
                 follow(follower, poses.buildLine(RED_SOUTH_CLOSE)),
-                follow(follower, poses.buildLine(RED_FLOWER_CLEAR))
+                follow(follower, poses.buildLine(RED_WEST_WALL)),
+                follow(follower, poses.buildLine(RED_PARK))
         );
     }
 

@@ -3,15 +3,14 @@ package org.firstinspires.ftc.teamcode.backend;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_CENTER_FIRING;
 
-import android.telecom.TelecomManager;
-
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class CommonCommands {
     private DcMotor intakeMotor;
@@ -54,6 +53,20 @@ public class CommonCommands {
                     intakeMotor.setPower(1);
                     upperIntakeMotor.setPower(1);
                     outtakeLaunch.setPower(1);
+//                    for (int x = 0; x < 4; x++) { //Loops 4 times for 4 balls
+//                        outtakeLaunch.setPower(1);
+//                        try {
+//                            synchronized (this) {
+//                                wait(500);
+//                            }
+//                        } catch (InterruptedException ignored) {}
+//                        outtakeLaunch.setPower(0);
+//                        try {
+//                            synchronized (this) {
+//                                wait(500);
+//                            }
+//                        } catch (InterruptedException ignored) {}
+//                    }
                 })
                 .setDone(() -> true);
     }
@@ -72,5 +85,6 @@ public class CommonCommands {
             .setStart(() -> {
                 launchServo.setPosition(CLOSED_LAUNCH_POS);
                 turretServo.setPosition(SERVO_CENTER_FIRING);
-            });
+            })
+            .setDone(() -> true);
 }

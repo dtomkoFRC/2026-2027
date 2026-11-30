@@ -10,6 +10,8 @@ import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_FAR_VE
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_FIRE_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FAR_START;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FLOWER_CLEAR;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_PARK;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_WEST_WALL;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
@@ -46,11 +48,12 @@ public class AutoRedFar extends OpMode {
         return sequential(
                 commands.lockOuttakeServos,
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
+                waitMs(3000),
                 commands.startFiring(TIME_TO_FIRE_AUTO, telemetry),
-                waitMs(5000),
+                waitMs(3000),
                 commands.endFiring(),
                 commands.endOuttake,
-                follow(follower, poses.buildLine(RED_FLOWER_CLEAR))
+                follow(follower, poses.buildLine(RED_PARK))
         );
     }
 
