@@ -127,54 +127,54 @@ public class Threads {
         }
     }
 
-    public static class PositionSolvingThread implements Runnable {
-        Follower follower;
-        AllianceColor color;
-        Pose currentPose;
-        Poses poses;
+//    public static class PositionSolvingThread implements Runnable {
+//        Follower follower;
+//        AllianceColor color;
+//        Pose currentPose;
+//        Poses poses;
 
-        public PositionSolvingThread(Follower follower, AllianceColor color, Poses poses) {
-            this.follower = follower;
-            this.color = color;
-            this.poses = poses;
-        }
-
-        public void run() {
-            while (!hasStopped.get()) {
-                if (!follower.following()) {
-                    switch (color) {
-                        case BLUE:
-                            if (gamepad1.dpad_right) {
-                                currentPose = follower.pose();
-                                if (currentPose.y() < 33) {
-                                    follower.follow(poses.buildLine(PoseEnums.BLUE_SOUTH));
-                                }
-                            } else if (gamepad1.dpad_left) {
-                                currentPose = follower.pose();
-                                if (currentPose.y() > 95) {
-                                    follower.follow(poses.buildLine(PoseEnums.BLUE_NORTH));
-                                }
-                            }
-                            break;
-
-                        case RED:
-                            if (gamepad1.dpad_left) {
-                                currentPose = follower.pose();
-                                if (currentPose.y() < 33) {
-                                    follower.follow(poses.buildLine(PoseEnums.RED_SOUTH));
-                                }
-                            } else if (gamepad1.dpad_right) {
-                                currentPose = follower.pose();
-                                if (currentPose.y() > 95) {
-                                    follower.follow(poses.buildLine(PoseEnums.RED_NORTH));
-                                }
-                            }
-                            break;
-                    }
-                }
-            }
-        }
-    }
+//        public PositionSolvingThread(Follower follower, AllianceColor color, Poses poses) {
+//            this.follower = follower;
+//            this.color = color;
+//            this.poses = poses;
+//        }
+//
+//        public void run() {
+//            while (!hasStopped.get()) {
+//                if (!follower.following()) {
+//                    switch (color) {
+//                        case BLUE:
+//                            if (gamepad1.dpad_right) {
+//                                currentPose = follower.pose();
+//                                if (currentPose.y() < 33) {
+//                                    follower.follow(poses.buildLine(PoseEnums.BLUE_SOUTH));
+//                                }
+//                            } else if (gamepad1.dpad_left) {
+//                                currentPose = follower.pose();
+//                                if (currentPose.y() > 95) {
+//                                    follower.follow(poses.buildLine(PoseEnums.BLUE_NORTH));
+//                                }
+//                            }
+//                            break;
+//
+//                        case RED:
+//                            if (gamepad1.dpad_left) {
+//                                currentPose = follower.pose();
+//                                if (currentPose.y() < 33) {
+//                                    follower.follow(poses.buildLine(PoseEnums.RED_SOUTH));
+//                                }
+//                            } else if (gamepad1.dpad_right) {
+//                                currentPose = follower.pose();
+//                                if (currentPose.y() > 95) {
+//                                    follower.follow(poses.buildLine(PoseEnums.RED_NORTH));
+//                                }
+//                            }
+//                            break;
+//                    }
+//                }
+//            }
+//        }
+//    }
 
     public static class GamepadLightingThread implements Runnable {
         ElapsedTime timer;

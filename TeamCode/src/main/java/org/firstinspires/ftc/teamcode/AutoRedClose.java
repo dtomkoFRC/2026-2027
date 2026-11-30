@@ -54,9 +54,9 @@ public class AutoRedClose extends OpMode {
                 waitMs(3000),
                 commands.endFiring(),
                 commands.endOuttake,
-                follow(follower, poses.buildLine(RED_SOUTH_CLOSE)),
-                follow(follower, poses.buildLine(RED_WEST_WALL)),
-                follow(follower, poses.buildLine(RED_PARK))
+                follow(follower, poses.buildLine(RED_CLOSE_START, RED_SOUTH_CLOSE)),
+                follow(follower, poses.buildLine(RED_SOUTH_CLOSE, RED_WEST_WALL)),
+                follow(follower, poses.buildLine(RED_WEST_WALL, RED_PARK))
         );
     }
 

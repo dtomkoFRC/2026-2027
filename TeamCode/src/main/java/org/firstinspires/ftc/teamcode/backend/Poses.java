@@ -48,8 +48,12 @@ public final class Poses {
         return poseMap.get(poseEnum);
     }
 
-    public Path buildLine(PoseEnums targetPose) {
-        Pose currentPose = follower.pose();
+    public Path buildLine(PoseEnums currentPose, PoseEnums targetPose) {
+        return line(getPose(currentPose), getPose(targetPose)).linear(getPose(currentPose), getPose(targetPose));
+    }
+
+    //Accepts pose for teleop
+    public Path buildLine(Pose currentPose, PoseEnums targetPose) {
         return line(currentPose, getPose(targetPose)).linear(currentPose, getPose(targetPose));
     }
 }

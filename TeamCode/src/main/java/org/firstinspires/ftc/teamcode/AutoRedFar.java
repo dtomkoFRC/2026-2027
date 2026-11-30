@@ -53,7 +53,7 @@ public class AutoRedFar extends OpMode {
                 waitMs(3000),
                 commands.endFiring(),
                 commands.endOuttake,
-                follow(follower, poses.buildLine(RED_PARK))
+                follow(follower, poses.buildLine(RED_FAR_START, RED_PARK))
         );
     }
 

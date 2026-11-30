@@ -53,7 +53,7 @@ public class AutoBlueFar extends OpMode {
                 waitMs(3000),
                 commands.endFiring(),
                 commands.endOuttake,
-                follow(follower, poses.buildLine(BLUE_PARK))
+                follow(follower, poses.buildLine(BLUE_FAR_START, BLUE_PARK))
         );
     }
 

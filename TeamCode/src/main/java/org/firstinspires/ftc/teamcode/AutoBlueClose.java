@@ -53,9 +53,9 @@ public class AutoBlueClose extends OpMode {
                 waitMs(3000),
                 commands.endFiring(),
                 commands.endOuttake,
-                follow(follower, poses.buildLine(BLUE_NORTH_CLOSE)),
-                follow(follower, poses.buildLine(BLUE_EAST_WALL)),
-                follow(follower, poses.buildLine(BLUE_PARK))
+                follow(follower, poses.buildLine(BLUE_CLOSE_START, BLUE_NORTH_CLOSE)),
+                follow(follower, poses.buildLine(BLUE_NORTH_CLOSE, BLUE_EAST_WALL)),
+                follow(follower, poses.buildLine(BLUE_EAST_WALL, BLUE_PARK))
         );
     }
 
