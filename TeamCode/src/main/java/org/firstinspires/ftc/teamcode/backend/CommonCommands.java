@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.backend;
 
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_AUTO_START_FIRING;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_CENTER_FIRING;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_RIGHT_FIRING;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -81,10 +83,17 @@ public class CommonCommands {
                 .setDone(() -> true);
     }
 
-    public Command lockOuttakeServos = Command.build()
-            .setStart(() -> {
-                launchServo.setPosition(CLOSED_LAUNCH_POS);
-                turretServo.setPosition(SERVO_CENTER_FIRING);
-            })
-            .setDone(() -> true);
+    //Offset controls if the robot is firing straight on or not
+    public Command lockOuttakeServos(boolean offset) {
+        return Command.build()
+                .setStart(() -> {
+                    launchServo.setPosition(CLOSED_LAUNCH_POS);
+                    if (!offset) {
+                        turretServo.setPosition(SERVO_AUTO_START_FIRING);
+                    } else {
+                        turretServo.setPosition(SERVO_RIGHT_FIRING);
+                    }
+                })
+                .setDone(() -> true);
+    }
 }

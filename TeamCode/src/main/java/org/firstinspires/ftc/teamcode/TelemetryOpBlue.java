@@ -40,6 +40,7 @@ public class TelemetryOpBlue extends OpMode {
     DcMotor outtakeLaunch;
     Servo launchServo;
     Servo turretServo;
+    Servo intakeServo;
 
     //Sensor declarations
     Limelight3A limelight;
@@ -80,6 +81,7 @@ public class TelemetryOpBlue extends OpMode {
         outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         turretServo = hardwareMap.get(Servo.class, "turretServo");
+        intakeServo = hardwareMap.get(Servo.class, "intakeServo");
         colorSensor1 = hardwareMap.get(RevColorSensorV3.class, "colorSensor1");
         colorSensor2 = hardwareMap.get(RevColorSensorV3.class, "colorSensor2");
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
@@ -113,6 +115,8 @@ public class TelemetryOpBlue extends OpMode {
 //        for (Thread thread : threads) {
 //            thread.start();
 //        }
+
+        intakeServo.setPosition(0);
     }
 
     @Override

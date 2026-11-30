@@ -6,7 +6,6 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
-import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_FAR_VELOCITY;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_FIRE_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_EAST_WALL;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FAR_START;
@@ -46,9 +45,9 @@ public class AutoBlueFar extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                commands.lockOuttakeServos,
+                commands.lockOuttakeServos(true),
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
-                waitMs(3000),
+                waitMs(5000),
                 commands.startFiring(TIME_TO_FIRE_AUTO, telemetry),
                 waitMs(3000),
                 commands.endFiring(),

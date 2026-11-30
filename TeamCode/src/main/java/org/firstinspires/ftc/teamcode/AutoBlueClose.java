@@ -46,9 +46,9 @@ public class AutoBlueClose extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                commands.lockOuttakeServos,
+                commands.lockOuttakeServos(false),
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
-                waitMs(3000),
+                waitMs(5000),
                 commands.startFiring(TIME_TO_FIRE_AUTO, telemetry),
                 waitMs(3000),
                 commands.endFiring(),
