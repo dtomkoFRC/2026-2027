@@ -36,6 +36,7 @@ public class AutoBlueFar extends OpMode {
     private DcMotor outtakeLaunch;
     private Servo launchServo;
     private Servo turretServo;
+    private Servo intakeServo;
 
     //Variables
     private Follower follower;
@@ -71,11 +72,12 @@ public class AutoBlueFar extends OpMode {
         outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         turretServo = hardwareMap.get(Servo.class, "turretServo");
+        intakeServo = hardwareMap.get(Servo.class, "intakeServo");
 
         config = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch, turretServo);
         config.applyConfig();
 
-        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo);
+        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo, intakeServo);
     }
 
     @Override

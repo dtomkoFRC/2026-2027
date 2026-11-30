@@ -13,9 +13,12 @@ public final class OpModeConstants {
 
     //Camera & Turret
     public static final double SERVO_MOVEMENT_PER_QUARTER_ROTATION = 0.244;
-    public static final double SERVO_MOVEMENT_PER_FRAME = 0.003;
+    public static final double SERVO_MOVEMENT_PER_FRAME = 0.007;
     public static final double SERVO_MAX_ROTATION = 0.41;
     public static final double SERVO_CENTER_FIRING = 0.166;
     public static final double SERVO_RIGHT_FIRING = 0.220;
     public static final double SERVO_AUTO_START_FIRING = 0.152;
+
+    //Intake
+    public static final double INTAKE_SERVO_POS = 0.33;
 }

@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.backend;
 
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_AUTO_START_FIRING;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_CENTER_FIRING;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_RIGHT_FIRING;
@@ -21,14 +22,16 @@ public class CommonCommands {
     private final DcMotor outtakeLaunch;
     private Servo launchServo;
     private Servo turretServo;
+    private Servo intakeServo;
 
-    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo) {
+    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo, Servo intakeServo) {
         this.intakeMotor = intakeMotor;
         this.upperIntakeMotor = upperIntakeMotor;
         this.outtakeMotor = outtakeMotor;
         this.outtakeLaunch = outtakeLaunch;
         this.launchServo = launchServo;
         this.turretServo = turretServo;
+        this.intakeServo = intakeServo;
     }
     
     public Command startIntake = Command.build()
@@ -87,6 +90,7 @@ public class CommonCommands {
     public Command lockOuttakeServos(boolean offset) {
         return Command.build()
                 .setStart(() -> {
+                    intakeServo.setPosition(INTAKE_SERVO_POS);
                     launchServo.setPosition(CLOSED_LAUNCH_POS);
                     if (!offset) {
                         turretServo.setPosition(SERVO_AUTO_START_FIRING);

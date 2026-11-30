@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.C
 import static org.firstinspires.ftc.teamcode.backend.AllianceColor.BLUE;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.LAUNCH_SERVO_DB_TIMER;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
 
@@ -96,7 +97,7 @@ public class TelemetryOpBlue extends OpMode {
 
 //        Threads.setGamepads(gamepad1, gamepad2);
 
-        camControl = new CameraTurretController(limelight, turretServo, follower);
+        camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE);
         camControl.init();
 
         //Initialize threads
@@ -116,7 +117,7 @@ public class TelemetryOpBlue extends OpMode {
 //            thread.start();
 //        }
 
-        intakeServo.setPosition(0);
+        intakeServo.setPosition(INTAKE_SERVO_POS);
     }
 
     @Override

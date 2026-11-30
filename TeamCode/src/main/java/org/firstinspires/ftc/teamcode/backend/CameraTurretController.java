@@ -12,15 +12,21 @@ public class CameraTurretController {
     private final Limelight3A limelight;
     private final Servo turretServo;
     private final Follower follower;
+    private final AllianceColor alliance;
 
-    public CameraTurretController(Limelight3A limelight, Servo turretServo, Follower follower) {
+    public CameraTurretController(Limelight3A limelight, Servo turretServo, Follower follower, AllianceColor alliance) {
         this.limelight = limelight;
         this.turretServo = turretServo;
         this.follower = follower;
+        this.alliance = alliance;
     }
 
     public void init() {
-        limelight.pipelineSwitch(0);
+        if (alliance == AllianceColor.BLUE) {
+            limelight.pipelineSwitch(0);
+        } else {
+            limelight.pipelineSwitch(1);
+        }
         limelight.start();
     }
 
