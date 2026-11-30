@@ -33,6 +33,7 @@ public class AutoRedFar extends OpMode {
     private DcMotor upperIntakeMotor;
     private DcMotorEx outtakeMotor;
     private DcMotor outtakeLaunch;
+    private Servo launchServo;
     private Servo turretServo;
 
     //Variables
@@ -43,6 +44,7 @@ public class AutoRedFar extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
+                commands.lockOuttakeServos,
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
                 commands.startFiring(TIME_TO_FIRE_AUTO, telemetry),
                 waitMs(5000),
@@ -65,12 +67,13 @@ public class AutoRedFar extends OpMode {
         upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
         outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
         outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
+        launchServo = hardwareMap.get(Servo.class, "launchServo");
         turretServo = hardwareMap.get(Servo.class, "turretServo");
 
         config = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch, turretServo);
         config.applyConfig();
 
-        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch);
+        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo);
     }
 
     @Override

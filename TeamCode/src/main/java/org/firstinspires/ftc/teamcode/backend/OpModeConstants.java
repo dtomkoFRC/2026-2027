@@ -15,4 +15,5 @@ public final class OpModeConstants {
     public static final double SERVO_MOVEMENT_PER_QUARTER_ROTATION = 0.244;
     public static final double SERVO_MOVEMENT_PER_FRAME = 0.003;
     public static final double SERVO_MAX_ROTATION = 0.41;
+    public static final double SERVO_CENTER_FIRING = 0.166;
 }

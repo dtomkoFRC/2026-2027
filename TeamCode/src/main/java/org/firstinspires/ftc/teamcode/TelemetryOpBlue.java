@@ -142,13 +142,13 @@ public class TelemetryOpBlue extends OpMode {
             intakeMotor.setPower(-gamepad2.left_trigger);
         }
 
-        if (gamepad2.right_bumper) {
-            upperIntakeMotor.setPower(1);
-        } else if (gamepad2.left_bumper) {
-            upperIntakeMotor.setPower(-1);
-        } else {
-            upperIntakeMotor.setPower(0);
-        }
+//        if (gamepad2.right_bumper) {
+//            upperIntakeMotor.setPower(1);
+//        } else if (gamepad2.left_bumper) {
+//            upperIntakeMotor.setPower(-1);
+//        } else {
+//            upperIntakeMotor.setPower(0);
+//        }
 
         //Outtake
         if (gamepad1.y) {
@@ -161,13 +161,16 @@ public class TelemetryOpBlue extends OpMode {
             outtakeMotor.setVelocity(0);
         }
 
-        //Outtake launcher
+        //Outtake launcher & upper intake
         if (gamepad1.right_trigger_pressed) {//was gamepad1.right_trigger
             outtakeLaunch.setPower(1);
-//        } else if (gamepad1.left_trigger_pressed){
-//            outtakeLaunch.setPower(-1);
+            upperIntakeMotor.setPower(1);
+        } else if (gamepad1.left_trigger_pressed){
+            outtakeLaunch.setPower(-1);
+            upperIntakeMotor.setPower(-1);
         } else {
             outtakeLaunch.setPower(0);
+            upperIntakeMotor.setPower(0);
         }
 
         //Read of colors and distance from each sensor

@@ -1,10 +1,14 @@
 package org.firstinspires.ftc.teamcode.backend;
 
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_CENTER_FIRING;
+
 import android.telecom.TelecomManager;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -14,12 +18,16 @@ public class CommonCommands {
     private final DcMotor upperIntakeMotor;
     private DcMotorEx outtakeMotor;
     private final DcMotor outtakeLaunch;
+    private Servo launchServo;
+    private Servo turretServo;
 
-    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch) {
+    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo) {
         this.intakeMotor = intakeMotor;
         this.upperIntakeMotor = upperIntakeMotor;
         this.outtakeMotor = outtakeMotor;
         this.outtakeLaunch = outtakeLaunch;
+        this.launchServo = launchServo;
+        this.turretServo = turretServo;
     }
     
     public Command startIntake = Command.build()
@@ -59,4 +67,10 @@ public class CommonCommands {
                 })
                 .setDone(() -> true);
     }
+
+    public Command lockOuttakeServos = Command.build()
+            .setStart(() -> {
+                launchServo.setPosition(CLOSED_LAUNCH_POS);
+                turretServo.setPosition(SERVO_CENTER_FIRING);
+            });
 }
