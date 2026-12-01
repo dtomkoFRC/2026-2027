@@ -5,7 +5,6 @@ import static org.firstinspires.ftc.teamcode.backend.AllianceColor.BLUE;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
-import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.LAUNCH_SERVO_DB_TIMER;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
 
 import com.pedropathing.follower.Follower;
@@ -217,7 +216,7 @@ public class TelemetryOpBlue extends OpMode {
 //            launchServo.setPosition(CLOSED_LAUNCH_POS);
 //        }
 
-        if (gamepad1.dpad_up && timer.milliseconds() >= timeAtServoMoveMs) {
+        if (gamepad2.y && timer.milliseconds() >= timeAtServoMoveMs) {
             if (launchServo.getPosition() == CLOSED_LAUNCH_POS) {
                 launchServo.setPosition(OPEN_LAUNCH_POS);
             } else {

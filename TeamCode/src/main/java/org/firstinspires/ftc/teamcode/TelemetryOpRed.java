@@ -1,7 +1,6 @@
 package org.firstinspires.ftc.teamcode;
 
 import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM;
-import static org.firstinspires.ftc.teamcode.backend.AllianceColor.BLUE;
 import static org.firstinspires.ftc.teamcode.backend.AllianceColor.RED;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
@@ -100,6 +99,7 @@ public class TelemetryOpRed extends OpMode {
         camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE);
         camControl.init();
 
+        launchServo.setPosition(CLOSED_LAUNCH_POS);
         //Initialize threads
 //        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));
 //        threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
@@ -216,7 +216,7 @@ public class TelemetryOpRed extends OpMode {
 //            launchServo.setPosition(CLOSED_LAUNCH_POS);
 //        }
 
-        if (gamepad1.dpad_up && timer.milliseconds() >= timeAtServoMoveMs) {
+        if (gamepad2.y && timer.milliseconds() >= timeAtServoMoveMs) {
             if (launchServo.getPosition() == CLOSED_LAUNCH_POS) {
                 launchServo.setPosition(OPEN_LAUNCH_POS);
             } else {
