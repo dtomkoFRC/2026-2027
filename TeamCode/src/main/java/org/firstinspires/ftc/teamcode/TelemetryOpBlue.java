@@ -100,6 +100,7 @@ public class TelemetryOpBlue extends OpMode {
         camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE);
         camControl.init();
 
+        launchServo.setPosition(CLOSED_LAUNCH_POS);
         //Initialize threads
 //        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));
 //        threads[1] = new Thread(new Threads.OuttakeThread(outtakeMotor));
@@ -230,28 +231,22 @@ public class TelemetryOpBlue extends OpMode {
         if (!follower.following()) {
             switch (ALLIANCE) {
                 case BLUE:
-                    if (gamepad1.dpad_right) {
+                    if (gamepad1.dpad_down) {
                         currentPose = follower.pose();
                         if (currentPose.y() < 33) {
                             follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_SOUTH));
-                        }
-                    } else if (gamepad1.dpad_left) {
-                        currentPose = follower.pose();
-                        if (currentPose.y() > 95) {
+                        } else if (currentPose.y() > 95) {
                             follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_NORTH));
                         }
                     }
                     break;
 
                 case RED:
-                    if (gamepad1.dpad_left) {
+                    if (gamepad1.dpad_down) {
                         currentPose = follower.pose();
                         if (currentPose.y() < 33) {
                             follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_SOUTH));
-                        }
-                    } else if (gamepad1.dpad_right) {
-                        currentPose = follower.pose();
-                        if (currentPose.y() > 95) {
+                        } else if (currentPose.y() > 95) {
                             follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_NORTH));
                         }
                     }

@@ -41,6 +41,10 @@ public class CameraTurretController {
             turretServo.setPosition(Math.max(turretServo.getPosition() - SERVO_MOVEMENT_PER_FRAME, 0)); //Move it -0.01 every frame
         }
 
+        if (result.getFiducialResults().isEmpty()) {
+            turretServo.setPosition(0.166);
+        }
+
         return new double[] {result.getTx(), result.getTy()};
     }
 }

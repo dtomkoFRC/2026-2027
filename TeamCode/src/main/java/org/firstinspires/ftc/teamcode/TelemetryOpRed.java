@@ -230,28 +230,22 @@ public class TelemetryOpRed extends OpMode {
         if (!follower.following()) {
             switch (ALLIANCE) {
                 case BLUE:
-                    if (gamepad1.dpad_right) {
+                    if (gamepad1.dpad_down) {
                         currentPose = follower.pose();
                         if (currentPose.y() < 33) {
                             follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_SOUTH));
-                        }
-                    } else if (gamepad1.dpad_left) {
-                        currentPose = follower.pose();
-                        if (currentPose.y() > 95) {
+                        } else if (currentPose.y() > 95) {
                             follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_NORTH));
                         }
                     }
                     break;
 
                 case RED:
-                    if (gamepad1.dpad_left) {
+                    if (gamepad1.dpad_down) {
                         currentPose = follower.pose();
                         if (currentPose.y() < 33) {
                             follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_SOUTH));
-                        }
-                    } else if (gamepad1.dpad_right) {
-                        currentPose = follower.pose();
-                        if (currentPose.y() > 95) {
+                        } else if (currentPose.y() > 95) {
                             follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_NORTH));
                         }
                     }
