@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.backend;
 public enum PoseEnums {
     //TeleOp
     TEST_START_POSE,
+    RED_CALIBRATION,
     BLUE_NORTH,
     BLUE_SOUTH,
     RED_NORTH,

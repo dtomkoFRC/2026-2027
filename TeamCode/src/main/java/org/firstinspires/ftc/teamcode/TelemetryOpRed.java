@@ -126,7 +126,7 @@ public class TelemetryOpRed extends OpMode {
         follower.update();
 
         if (gamepad1.startWasPressed()) {
-            follower.setPose(poses.getPose(PoseEnums.TEST_START_POSE));
+            follower.setPose(poses.getPose(PoseEnums.RED_CALIBRATION));
         }
 
         currentPose = follower.pose();

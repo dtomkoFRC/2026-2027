@@ -18,12 +18,13 @@ public final class Poses {
         this.follower = follower;
 
         poseMap.put(PoseEnums.TEST_START_POSE, p.of(144, 0, 90));
+        poseMap.put(PoseEnums.RED_CALIBRATION, p.of(5, 131, 270));
 
         //Shooting positions
-        poseMap.put(PoseEnums.BLUE_SOUTH, p.of(94, 14, 90));
-        poseMap.put(PoseEnums.BLUE_NORTH, p.of(81,117, 270));
-        poseMap.put(PoseEnums.RED_SOUTH, p.of(69,14, 90));
-        poseMap.put(PoseEnums.RED_NORTH, p.of(54,117, 270));
+        poseMap.put(PoseEnums.BLUE_SOUTH, p.of(94, 0, 90));
+        poseMap.put(PoseEnums.BLUE_NORTH, p.of(81,131, 270));
+        poseMap.put(PoseEnums.RED_SOUTH, p.of(69,0, 90));
+        poseMap.put(PoseEnums.RED_NORTH, p.of(54,131, 270));
 
         //Auto starts
         poseMap.put(PoseEnums.BLUE_CLOSE_START, p.of(79, 131, 270));
