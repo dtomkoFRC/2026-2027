@@ -20,7 +20,6 @@ import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
 import org.firstinspires.ftc.teamcode.backend.CameraTurretController;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
@@ -228,7 +227,13 @@ public class TelemetryOpRed extends OpMode {
                 launchServo.setPosition(CLOSED_LAUNCH_POS);
             }
 
-            timeAtServoMoveMs = timer.milliseconds() + 300;
+            timeAtServoMoveMs = timer.milliseconds() + 200;
+        }
+
+        if (launchServo.getPosition() == OPEN_LAUNCH_POS) {
+            light1.setPosition(0.277);
+        } else {
+            light1.setPosition(0.388);
         }
 
         //Movement Solver

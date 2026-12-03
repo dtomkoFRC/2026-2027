@@ -7,7 +7,7 @@ public final class OpModeConstants {
     public static final int LAUNCH_SERVO_DB_TIMER = 5;
 
     //Outtake
-    public static final int TIME_TO_FIRE_AUTO = 5000;
+    public static final int TIME_TO_FIRE_AUTO = 3000;
     public static final int AUTO_CLOSE_VELOCITY = 2000;
     public static final int TELEOP_VELOCITY = 1865;
 //    public static final int AUTO_INCREASED_VELOCITY = 2200;

@@ -2,7 +2,6 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
-import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -50,10 +49,9 @@ public class AutoBlueClose extends OpMode {
         return sequential(
                 commands.lockOuttakeServos(false),
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
-                race(
-                        commands.startFiring(TIME_TO_FIRE_AUTO),
-                        waitMs(3000)
-                ),
+                waitMs(5000),
+                commands.startFiring(TIME_TO_FIRE_AUTO),
+                waitMs(TIME_TO_FIRE_AUTO),
                 commands.endFiring(),
                 commands.endOuttake,
                 follow(follower, poses.buildLine(BLUE_CLOSE_START, BLUE_NORTH_CLOSE)),

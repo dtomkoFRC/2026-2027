@@ -3,18 +3,12 @@ package org.firstinspires.ftc.teamcode.backend;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_AUTO_START_FIRING;
-import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_CENTER_FIRING;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_RIGHT_FIRING;
 
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
-import com.qualcomm.robotcore.util.ElapsedTime;
-
-import org.firstinspires.ftc.robotcore.external.Telemetry;
-
-import java.util.concurrent.atomic.AtomicBoolean;
 
 public class CommonCommands {
     private DcMotor intakeMotor;
@@ -57,15 +51,17 @@ public class CommonCommands {
         return Command.build()
                 .setStart(() -> {
                     intakeMotor.setPower(1);
-                    while (true) {
-                        if (outtakeMotor.getVelocity() >= 1300) {
-                            upperIntakeMotor.setPower(1);
-                            outtakeLaunch.setPower(1);
-                        } else {
-                            upperIntakeMotor.setPower(0);
-                            outtakeLaunch.setPower(0);
-                        }
-                    }
+                    upperIntakeMotor.setPower(1);
+                    outtakeLaunch.setPower(1);
+//                    while (true) {
+//                        if (outtakeMotor.getVelocity() >= 1300) {
+//                            upperIntakeMotor.setPower(1);
+//                            outtakeLaunch.setPower(1);
+//                        } else {
+//                            upperIntakeMotor.setPower(0);
+//                            outtakeLaunch.setPower(0);
+//                        }
+//                    }
                 })
                 .setDone(() -> true);
     }
