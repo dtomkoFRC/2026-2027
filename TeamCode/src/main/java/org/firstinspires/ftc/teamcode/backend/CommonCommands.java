@@ -10,6 +10,7 @@ import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 
@@ -52,26 +53,19 @@ public class CommonCommands {
             .setStart(() -> outtakeMotor.setVelocity(0))
             .setDone(() -> true);
 
-    public Command startFiring(double ms, Telemetry telemetry) {
+    public Command startFiring(double ms) {
         return Command.build()
                 .setStart(() -> {
                     intakeMotor.setPower(1);
-                    upperIntakeMotor.setPower(1);
-                    outtakeLaunch.setPower(1);
-//                    for (int x = 0; x < 4; x++) { //Loops 4 times for 4 balls
-//                        outtakeLaunch.setPower(1);
-//                        try {
-//                            synchronized (this) {
-//                                wait(500);
-//                            }
-//                        } catch (InterruptedException ignored) {}
-//                        outtakeLaunch.setPower(0);
-//                        try {
-//                            synchronized (this) {
-//                                wait(500);
-//                            }
-//                        } catch (InterruptedException ignored) {}
-//                    }
+                    while (true) {
+                        if (outtakeMotor.getVelocity() >= 1300) {
+                            upperIntakeMotor.setPower(1);
+                            outtakeLaunch.setPower(1);
+                        } else {
+                            upperIntakeMotor.setPower(0);
+                            outtakeLaunch.setPower(0);
+                        }
+                    }
                 })
                 .setDone(() -> true);
     }

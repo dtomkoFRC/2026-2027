@@ -2,10 +2,10 @@ package org.firstinspires.ftc.teamcode;
 
 import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM;
 import static org.firstinspires.ftc.teamcode.backend.AllianceColor.BLUE;
-import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TELEOP_VELOCITY;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -27,6 +27,7 @@ import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
 import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.PoseEnums;
 import org.firstinspires.ftc.teamcode.backend.Poses;
+import org.firstinspires.ftc.teamcode.backend.RevNotifierController;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.List;
@@ -53,6 +54,7 @@ public class TelemetryOpBlue extends OpMode {
     //Variables
     private Follower follower;
     private CameraTurretController camControl;
+    private RevNotifierController revNotifier;
     Pose currentPose;
     private Poses poses;
     NormalizedRGBA colors1;
@@ -99,6 +101,8 @@ public class TelemetryOpBlue extends OpMode {
         camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE);
         camControl.init();
 
+        revNotifier = new RevNotifierController(outtakeMotor, gamepad1);
+
         launchServo.setPosition(CLOSED_LAUNCH_POS);
         //Initialize threads
 //        threads[0] = new Thread(new Threads.IntakeThread(intakeMotor, upperIntakeMotor));
@@ -140,6 +144,7 @@ public class TelemetryOpBlue extends OpMode {
         }
 
         double[] camAngles = camControl.execute();
+        revNotifier.execute();
 
         //Intake
         if (gamepad2.right_trigger_pressed) {
@@ -158,7 +163,7 @@ public class TelemetryOpBlue extends OpMode {
 
         //Outtake
         if (gamepad1.y) {
-            outtakeMotor.setVelocity(AUTO_CLOSE_VELOCITY);
+            outtakeMotor.setVelocity(TELEOP_VELOCITY);
 //        } else if (gamepad1.x) {
 //            outtakeMotor.setVelocity(1500);
 //        } else if (gamepad1.b) {
@@ -301,7 +306,7 @@ public class TelemetryOpBlue extends OpMode {
 //        telemetry.addData("BLUE_2", "%.3f", colors2.blue);
         telemetry.addData("DISTANCE_1", "%3.3f", distance1);
         telemetry.addData("DISTANCE_2", "%3.3f", distance2);
-        telemetry.addData("FlywheelVelocity", outtakeMotor.getVelocity(AngleUnit.DEGREES) / 360 * 28);
+        telemetry.addData("FlywheelVelocity", outtakeMotor.getVelocity());
     }
 
     @Override

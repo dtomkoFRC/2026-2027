@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode;
 
 import static com.pedropathing.ivy.Scheduler.schedule;
 import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.race;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
@@ -50,9 +51,10 @@ public class AutoRedClose extends OpMode {
         return sequential(
                 commands.lockOuttakeServos(false),
                 commands.startOuttake(AUTO_CLOSE_VELOCITY),
-                waitMs(5000),
-                commands.startFiring(TIME_TO_FIRE_AUTO, telemetry),
-                waitMs(3000),
+                race(
+                        commands.startFiring(TIME_TO_FIRE_AUTO),
+                        waitMs(3000)
+                ),
                 commands.endFiring(),
                 commands.endOuttake,
                 follow(follower, poses.buildLine(RED_CLOSE_START, RED_SOUTH_CLOSE)),
@@ -93,6 +95,9 @@ public class AutoRedClose extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+
+        telemetry.addData("FLYWHEEL_VEL", outtakeMotor.getVelocity());
+        telemetry.update();
     }
 
     @Override
