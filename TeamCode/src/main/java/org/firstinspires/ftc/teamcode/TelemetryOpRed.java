@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM;
 import static org.firstinspires.ftc.teamcode.backend.AllianceColor.RED;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
@@ -240,24 +239,11 @@ public class TelemetryOpRed extends OpMode {
 
         //Movement Solver
         if (gamepad1.dpad_down && !follower.following()) {
-            switch (ALLIANCE) {
-                case BLUE:
-                    currentPose = follower.pose();
-                    if (currentPose.y() < 33) {
-                        follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_SOUTH));
-                    } else if (currentPose.y() > 95) {
-                        follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_NORTH));
-                    }
-                    break;
-
-                case RED:
-                    currentPose = follower.pose();
-                    if (currentPose.y() < 33) {
-                        follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_SOUTH));
-                    } else if (currentPose.y() > 95) {
-                        follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_NORTH));
-                    }
-                    break;
+            currentPose = follower.pose();
+            if (currentPose.y() < 33) {
+                follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_SOUTH));
+            } else if (currentPose.y() > 95) {
+                follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_NORTH));
             }
         }
 

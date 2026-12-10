@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode;
 
-import static org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit.CM;
 import static org.firstinspires.ftc.teamcode.backend.AllianceColor.BLUE;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
@@ -125,6 +124,9 @@ public class TelemetryOpBlue extends OpMode {
 
     @Override
     public void loop() {
+        //Loop time
+        long startTime = System.nanoTime();
+
         //Movement
         follower.update();
 
@@ -148,7 +150,7 @@ public class TelemetryOpBlue extends OpMode {
         //Intake
         if (gamepad2.right_trigger_pressed) {
             intakeMotor.setPower(gamepad2.right_trigger);
-        } else {
+        } else if (gamepad2.left_trigger_pressed) {
             intakeMotor.setPower(-gamepad2.left_trigger);
         }
 
@@ -167,7 +169,7 @@ public class TelemetryOpBlue extends OpMode {
 //            outtakeMotor.setVelocity(1500);
 //        } else if (gamepad1.b) {
 //            outtakeMotor.setVelocity(750);
-        } else {
+        } else if (outtakeMotor.getVelocity() != 0) {
             outtakeMotor.setVelocity(0);
         }
 
@@ -178,16 +180,16 @@ public class TelemetryOpBlue extends OpMode {
         } else if (gamepad1.left_trigger_pressed){
             outtakeLaunch.setPower(-1);
             upperIntakeMotor.setPower(-1);
-        } else {
+        } else if (outtakeLaunch.getPower() != 0) {
             outtakeLaunch.setPower(0);
             upperIntakeMotor.setPower(0);
         }
 
         //Read of colors and distance from each sensor
-        colors1 = colorSensor1.getNormalizedColors();
-        colors2 = colorSensor2.getNormalizedColors();
-        distance1 = colorSensor1.getDistance(CM);
-        distance2 = colorSensor2.getDistance(CM);
+//        colors1 = colorSensor1.getNormalizedColors();
+//        colors2 = colorSensor2.getNormalizedColors();
+//        distance1 = colorSensor1.getDistance(CM);
+//        distance2 = colorSensor2.getDistance(CM);
 
         //Outtake servo
 //        if ((distance1 < 4 || distance2 < 3) && timer.milliseconds() >= timeAtServoMoveMs + 1000) { //Is there a ball there at all, and has it been long enough?
@@ -226,40 +228,22 @@ public class TelemetryOpBlue extends OpMode {
             } else {
                 launchServo.setPosition(CLOSED_LAUNCH_POS);
             }
-
             timeAtServoMoveMs = timer.milliseconds() + 200;
         }
 
         if (launchServo.getPosition() == OPEN_LAUNCH_POS) {
             light1.setPosition(0.611);
-        } else {
+        } else if (light1.getPosition() == 0.611) {
             light1.setPosition(0.388);
         }
 
         //Movement Solver
-        if (!follower.following()) {
-            switch (ALLIANCE) {
-                case BLUE:
-                    if (gamepad1.dpad_down) {
-                        currentPose = follower.pose();
-                        if (currentPose.y() < 33) {
-                            follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_SOUTH));
-                        } else if (currentPose.y() > 95) {
-                            follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_NORTH));
-                        }
-                    }
-                    break;
-
-                case RED:
-                    if (gamepad1.dpad_down) {
-                        currentPose = follower.pose();
-                        if (currentPose.y() < 33) {
-                            follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_SOUTH));
-                        } else if (currentPose.y() > 95) {
-                            follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_NORTH));
-                        }
-                    }
-                    break;
+        if (gamepad1.dpad_down && !follower.following()) {
+            currentPose = follower.pose();
+            if (currentPose.y() < 33) {
+                follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_SOUTH));
+            } else if (currentPose.y() > 95) {
+                follower.follow(poses.buildLine(follower.pose(), PoseEnums.BLUE_NORTH));
             }
         }
 
@@ -309,8 +293,9 @@ public class TelemetryOpBlue extends OpMode {
 //        telemetry.addData("RED_2", "%.3f", colors2.red);
 //        telemetry.addData("GREEN_2", "%.3f", colors2.green);
 //        telemetry.addData("BLUE_2", "%.3f", colors2.blue);
-        telemetry.addData("DISTANCE_1", "%3.3f", distance1);
-        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
+//        telemetry.addData("DISTANCE_1", "%3.3f", distance1);
+//        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
+        telemetry.addData("LOOP_TIME", (System.nanoTime() - startTime) / 1000000);
         telemetry.addData("FlywheelVelocity", outtakeMotor.getVelocity());
     }
 
