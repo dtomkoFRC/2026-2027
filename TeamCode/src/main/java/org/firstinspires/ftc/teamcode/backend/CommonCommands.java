@@ -6,9 +6,13 @@ import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_AUTO_
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_RIGHT_FIRING;
 
 import com.pedropathing.ivy.Command;
+import com.qualcomm.hardware.limelightvision.LLResult;
+import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
+
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class CommonCommands {
     private DcMotor intakeMotor;
@@ -18,6 +22,7 @@ public class CommonCommands {
     private Servo launchServo;
     private Servo turretServo;
     private Servo intakeServo;
+    private Limelight3A limelight;
 
     public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo, Servo intakeServo) {
         this.intakeMotor = intakeMotor;
@@ -90,4 +95,13 @@ public class CommonCommands {
                 })
                 .setDone(() -> true);
     }
+
+//    public Command checkForTag(AtomicBoolean seesTag) {
+//        return Command.build()
+//                .setStart(() -> {
+//                    LLResult result = limelight.getLatestResult();
+//                    if (result.getFiducialResults().)
+//                })
+//                .setDone(() -> true);
+//    }
 }
