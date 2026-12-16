@@ -152,6 +152,8 @@ public class TelemetryOpRed extends OpMode {
             intakeMotor.setPower(gamepad2.right_trigger);
         } else if (gamepad2.left_trigger_pressed) {
             intakeMotor.setPower(-gamepad2.left_trigger);
+        } else if (intakeMotor.getPower() != 0) {
+            intakeMotor.setPower(0);
         }
 
 //        if (gamepad2.right_bumper) {
