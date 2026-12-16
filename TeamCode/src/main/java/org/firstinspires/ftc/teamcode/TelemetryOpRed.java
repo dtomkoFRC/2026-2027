@@ -296,7 +296,7 @@ public class TelemetryOpRed extends OpMode {
 //        telemetry.addData("DISTANCE_1", "%3.3f", distance1);
 //        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
         telemetry.addData("LOOP_TIME", (System.nanoTime() - startTime) / 1000000);
-        telemetry.addData("FlywheelVelocity", outtakeMotor.getVelocity());
+        telemetry.addData("FLYWHEEL_VEL", outtakeMotor.getVelocity());
     }
 
     @Override
