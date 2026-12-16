@@ -299,6 +299,7 @@ public class TelemetryOpBlue extends OpMode {
 //        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
         telemetry.addData("LOOP_TIME", (System.nanoTime() - startTime) / 1000000);
         telemetry.addData("FLYWHEEL_VEL", outtakeMotor.getVelocity());
+        telemetry.addData("FLYWHEEL_POWER", outtakeMotor.getPower());
     }
 
     @Override

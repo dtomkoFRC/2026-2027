@@ -62,6 +62,7 @@ public class TelemetryOpRed extends OpMode {
 //    private final Thread[] threads = new Thread[0];
     private final ElapsedTime timer = new ElapsedTime();
     double timeAtServoMoveMs = 0;
+    boolean outtakeSpeedSet = false;
 
     //Constants
     private final AllianceColor ALLIANCE = RED;
@@ -166,13 +167,17 @@ public class TelemetryOpRed extends OpMode {
 
         //Outtake
         if (gamepad1.y) {
-            outtakeMotor.setVelocity(TELEOP_VELOCITY);
+            if (!outtakeSpeedSet) {
+                outtakeMotor.setVelocity(TELEOP_VELOCITY);
+                outtakeSpeedSet = true;
+            }
 //        } else if (gamepad1.x) {
 //            outtakeMotor.setVelocity(1500);
 //        } else if (gamepad1.b) {
 //            outtakeMotor.setVelocity(750);
         } else if (outtakeMotor.getVelocity() != 0) {
             outtakeMotor.setVelocity(0);
+            outtakeSpeedSet = false;
         }
 
         //Outtake launcher & upper intake
@@ -299,6 +304,8 @@ public class TelemetryOpRed extends OpMode {
 //        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
         telemetry.addData("LOOP_TIME", (System.nanoTime() - startTime) / 1000000);
         telemetry.addData("FLYWHEEL_VEL", outtakeMotor.getVelocity());
+        telemetry.addData("FLYWHEEL_POWER", outtakeMotor.getPower());
+        telemetry.addData("FLYWHEEL_PIDF", outtakeMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER).toString());
     }
 
     @Override

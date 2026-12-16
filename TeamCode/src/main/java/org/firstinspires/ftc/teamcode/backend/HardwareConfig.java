@@ -33,7 +33,7 @@ public final class HardwareConfig {
 
     //PIDF configuration
     private final PIDFCoefficients pidfOuttake = new PIDFCoefficients();
-    private final double[] pidfOuttakeArray = {1.560, 0.156, 0, 15.603};
+    private final double[] pidfOuttakeArray = {1.56, 0.156, 0.1, 12};
 
     //TeleOp constructor that uses color sensors
     public HardwareConfig(DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch, Servo turretServo, RevColorSensorV3 colorSensor1, RevColorSensorV3 colorSensor2) {
