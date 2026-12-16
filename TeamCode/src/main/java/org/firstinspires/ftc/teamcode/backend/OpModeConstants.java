@@ -9,7 +9,7 @@ public final class OpModeConstants {
     //Outtake
     public static final int TIME_TO_FIRE_AUTO = 3000;
     public static final int AUTO_CLOSE_VELOCITY = 2000;
-    public static final int TELEOP_VELOCITY = 2000;
+    public static final int TELEOP_VELOCITY = 1200;
 //    public static final int AUTO_INCREASED_VELOCITY = 2200;
 
     //Camera & Turret
