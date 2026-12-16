@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.backend;
 
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TELEOP_VELOCITY;
+
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Gamepad;
 
@@ -13,7 +15,7 @@ public class RevNotifierController {
     }
 
     public void execute() {
-        if (outtakeMotor.getVelocity() >= 1300) {
+        if (outtakeMotor.getVelocity() >= TELEOP_VELOCITY - 50) {
             gamepad1.rumble(-1);
         } else {
             gamepad1.stopRumble();
