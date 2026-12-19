@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
 import org.firstinspires.ftc.teamcode.backend.CameraTurretController;
@@ -35,7 +36,7 @@ public class TelemetryOpBlue extends OpMode {
     //Motor declarations
     DcMotor intakeMotor;
     DcMotor upperIntakeMotor;
-    DcMotorEx outtakeMotor;
+    MotorEx outtakeMotor;
     DcMotor outtakeLaunch;
     Servo launchServo;
     Servo turretServo;
@@ -77,7 +78,7 @@ public class TelemetryOpBlue extends OpMode {
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
-        outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
+        outtakeMotor = new MotorEx(hardwareMap, "outtakeMotor");
         outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         turretServo = hardwareMap.get(Servo.class, "turretServo");
@@ -99,7 +100,7 @@ public class TelemetryOpBlue extends OpMode {
         camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE);
         camControl.init();
 
-        revNotifier = new RevNotifierController(outtakeMotor, gamepad1);
+        revNotifier = new RevNotifierController(outtakeMotor, gamepad1, light1);
 
         launchServo.setPosition(CLOSED_LAUNCH_POS);
         //Initialize threads
@@ -233,11 +234,11 @@ public class TelemetryOpBlue extends OpMode {
             timeAtServoMoveMs = timer.milliseconds() + 200;
         }
 
-        if (launchServo.getPosition() == OPEN_LAUNCH_POS) {
-            light1.setPosition(0.611);
-        } else if (light1.getPosition() == 0.611) {
-            light1.setPosition(0.388);
-        }
+//        if (launchServo.getPosition() == OPEN_LAUNCH_POS) {
+//            light1.setPosition(0.611);
+//        } else if (light1.getPosition() == 0.611) {
+//            light1.setPosition(0.388);
+//        }
 
         //Movement Solver
         if (gamepad1.dpad_down && !follower.following()) {
@@ -299,7 +300,7 @@ public class TelemetryOpBlue extends OpMode {
 //        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
         telemetry.addData("LOOP_TIME", (System.nanoTime() - startTime) / 1000000);
         telemetry.addData("FLYWHEEL_VEL", outtakeMotor.getVelocity());
-        telemetry.addData("FLYWHEEL_POWER", outtakeMotor.getPower());
+        telemetry.addData("FLYWHEEL_POWER", outtakeMotor.getRawPower());
     }
 
     @Override

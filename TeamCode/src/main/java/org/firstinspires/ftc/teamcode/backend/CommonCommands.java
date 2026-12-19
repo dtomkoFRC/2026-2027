@@ -11,20 +11,21 @@ import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class CommonCommands {
     private DcMotor intakeMotor;
     private final DcMotor upperIntakeMotor;
-    private DcMotorEx outtakeMotor;
+    private MotorEx outtakeMotor;
     private final DcMotor outtakeLaunch;
     private Servo launchServo;
     private Servo turretServo;
     private Servo intakeServo;
     private Limelight3A limelight;
 
-    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo, Servo intakeServo) {
+    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, MotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo, Servo intakeServo) {
         this.intakeMotor = intakeMotor;
         this.upperIntakeMotor = upperIntakeMotor;
         this.outtakeMotor = outtakeMotor;

@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.NormalizedRGBA;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 import org.firstinspires.ftc.teamcode.backend.AllianceColor;
 import org.firstinspires.ftc.teamcode.backend.CameraTurretController;
@@ -35,7 +36,7 @@ public class TelemetryOpRed extends OpMode {
     //Motor declarations
     DcMotor intakeMotor;
     DcMotor upperIntakeMotor;
-    DcMotorEx outtakeMotor;
+    MotorEx outtakeMotor;
     DcMotor outtakeLaunch;
     Servo launchServo;
     Servo turretServo;
@@ -62,7 +63,6 @@ public class TelemetryOpRed extends OpMode {
 //    private final Thread[] threads = new Thread[0];
     private final ElapsedTime timer = new ElapsedTime();
     double timeAtServoMoveMs = 0;
-    boolean outtakeSpeedSet = false;
 
     //Constants
     private final AllianceColor ALLIANCE = RED;
@@ -78,7 +78,7 @@ public class TelemetryOpRed extends OpMode {
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
-        outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
+        outtakeMotor = new MotorEx(hardwareMap, "outtakeMotor");
         outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         turretServo = hardwareMap.get(Servo.class, "turretServo");
@@ -100,7 +100,7 @@ public class TelemetryOpRed extends OpMode {
         camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE);
         camControl.init();
 
-        revNotifier = new RevNotifierController(outtakeMotor, gamepad1);
+        revNotifier = new RevNotifierController(outtakeMotor, gamepad1, light1);
 
         launchServo.setPosition(CLOSED_LAUNCH_POS);
         //Initialize threads
@@ -167,17 +167,13 @@ public class TelemetryOpRed extends OpMode {
 
         //Outtake
         if (gamepad1.y) {
-            if (!outtakeSpeedSet) {
-                outtakeMotor.setVelocity(TELEOP_VELOCITY);
-                outtakeSpeedSet = true;
-            }
+            outtakeMotor.setVelocity(TELEOP_VELOCITY);
 //        } else if (gamepad1.x) {
 //            outtakeMotor.setVelocity(1500);
 //        } else if (gamepad1.b) {
 //            outtakeMotor.setVelocity(750);
         } else if (outtakeMotor.getVelocity() != 0) {
             outtakeMotor.setVelocity(0);
-            outtakeSpeedSet = false;
         }
 
         //Outtake launcher & upper intake
@@ -238,11 +234,11 @@ public class TelemetryOpRed extends OpMode {
             timeAtServoMoveMs = timer.milliseconds() + 200;
         }
 
-        if (launchServo.getPosition() == OPEN_LAUNCH_POS && light1.getPosition() == 0.388) {
-            light1.setPosition(0.277);
-        } else if (light1.getPosition() == 0.277) {
-            light1.setPosition(0.388);
-        }
+//        if (launchServo.getPosition() == OPEN_LAUNCH_POS && light1.getPosition() == 0.388) {
+//            light1.setPosition(0.277);
+//        } else if (light1.getPosition() == 0.277) {
+//            light1.setPosition(0.388);
+//        }
 
         //Movement Solver
         if (gamepad1.dpad_down && !follower.following()) {
@@ -304,8 +300,7 @@ public class TelemetryOpRed extends OpMode {
 //        telemetry.addData("DISTANCE_2", "%3.3f", distance2);
         telemetry.addData("LOOP_TIME", (System.nanoTime() - startTime) / 1000000);
         telemetry.addData("FLYWHEEL_VEL", outtakeMotor.getVelocity());
-        telemetry.addData("FLYWHEEL_POWER", outtakeMotor.getPower());
-        telemetry.addData("FLYWHEEL_PIDF", outtakeMotor.getPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER).toString());
+        telemetry.addData("FLYWHEEL_POWER", outtakeMotor.getRawPower());
     }
 
     @Override

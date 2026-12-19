@@ -18,6 +18,7 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 import org.firstinspires.ftc.teamcode.backend.CommonCommands;
 import org.firstinspires.ftc.teamcode.backend.HardwareConfig;
@@ -30,7 +31,7 @@ public class AutoRedFar extends OpMode {
     //Motors
     private DcMotor intakeMotor;
     private DcMotor upperIntakeMotor;
-    private DcMotorEx outtakeMotor;
+    private MotorEx outtakeMotor;
     private DcMotor outtakeLaunch;
     private Servo launchServo;
     private Servo turretServo;
@@ -66,7 +67,7 @@ public class AutoRedFar extends OpMode {
 
         intakeMotor = hardwareMap.get(DcMotor.class, "intakeMotor");
         upperIntakeMotor = hardwareMap.get(DcMotor.class, "upperIntakeMotor");
-        outtakeMotor = hardwareMap.get(DcMotorEx.class, "outtakeMotor");
+        outtakeMotor = new MotorEx(hardwareMap, "outtakeMotor");
         outtakeLaunch = hardwareMap.get(DcMotor.class, "outtakeLaunch");
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         turretServo = hardwareMap.get(Servo.class, "turretServo");

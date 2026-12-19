@@ -9,20 +9,22 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.seattlesolvers.solverslib.hardware.motors.Motor;
+import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 public final class HardwareConfig {
 
     //Motor variables
     private final DcMotor upperIntakeMotor;
-    private final DcMotorEx outtakeMotor;
+    private final MotorEx outtakeMotor;
     private final DcMotor outtakeLaunch;
     private final Servo turretServo;
     private final RevColorSensorV3 colorSensor1;
     private final RevColorSensorV3 colorSensor2;
 
     //Motor configurations
-    private final DcMotorSimple.Direction outtakeMotorDirection = REVERSE;
-    private final DcMotor.RunMode outtakeMotorRunMode = RUN_USING_ENCODER;
+    private final boolean outtakeMotorReversed = true;
+    private final MotorEx.RunMode outtakeMotorRunMode = MotorEx.RunMode.VelocityControl;
     private final DcMotorSimple.Direction upperIntakeMotorDirection = REVERSE;
     private final DcMotorSimple.Direction outtakeLaunchDirection = REVERSE;
     private final Servo.Direction turretServoDirection = Servo.Direction.FORWARD;
@@ -32,11 +34,11 @@ public final class HardwareConfig {
     final boolean colorSensor2Led = true;
 
     //PIDF configuration
-    private final PIDFCoefficients pidfOuttake = new PIDFCoefficients();
-    private final double[] pidfOuttakeArray = {1.56, 0.156, 0.1, 12};
+    private final double[] pidOuttakeArray = {1.56, 0, 0};
+    private final double [] svOuttakeArray = {0.1, 1.56};
 
     //TeleOp constructor that uses color sensors
-    public HardwareConfig(DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch, Servo turretServo, RevColorSensorV3 colorSensor1, RevColorSensorV3 colorSensor2) {
+    public HardwareConfig(DcMotor upperIntakeMotor, MotorEx outtakeMotor, DcMotor outtakeLaunch, Servo turretServo, RevColorSensorV3 colorSensor1, RevColorSensorV3 colorSensor2) {
         this.upperIntakeMotor = upperIntakeMotor;
         this.outtakeMotor = outtakeMotor;
         this.outtakeLaunch = outtakeLaunch;
@@ -46,7 +48,7 @@ public final class HardwareConfig {
     }
 
     //Auto constructor that doesn't use color sensors
-    public HardwareConfig(DcMotor upperIntakeMotor, DcMotorEx outtakeMotor, DcMotor outtakeLaunch, Servo turretServo) {
+    public HardwareConfig(DcMotor upperIntakeMotor, MotorEx outtakeMotor, DcMotor outtakeLaunch, Servo turretServo) {
         this.upperIntakeMotor = upperIntakeMotor;
         this.outtakeMotor = outtakeMotor;
         this.outtakeLaunch = outtakeLaunch;
@@ -57,13 +59,10 @@ public final class HardwareConfig {
 
     public void applyConfig() {
         upperIntakeMotor.setDirection(upperIntakeMotorDirection);
-        outtakeMotor.setDirection(outtakeMotorDirection);
-        outtakeMotor.setMode(outtakeMotorRunMode);
-        pidfOuttake.p = pidfOuttakeArray[0];
-        pidfOuttake.i = pidfOuttakeArray[1];
-        pidfOuttake.d = pidfOuttakeArray[2];
-        pidfOuttake.f = pidfOuttakeArray[3];
-        outtakeMotor.setPIDFCoefficients(RUN_USING_ENCODER, pidfOuttake);
+        outtakeMotor.setInverted(outtakeMotorReversed);
+        outtakeMotor.setRunMode(outtakeMotorRunMode);
+        outtakeMotor.setVeloCoefficients(pidOuttakeArray[0], pidOuttakeArray[1], pidOuttakeArray[2]);
+        outtakeMotor.setFeedforwardCoefficients(svOuttakeArray[0], svOuttakeArray[1]);
         outtakeLaunch.setDirection(outtakeLaunchDirection);
         turretServo.setDirection(turretServoDirection);
         if (colorSensor1 != null && colorSensor2 != null) {
