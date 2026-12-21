@@ -14,6 +14,7 @@ import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class CommonCommands {
     private DcMotor intakeMotor;
@@ -24,8 +25,9 @@ public class CommonCommands {
     private Servo turretServo;
     private Servo intakeServo;
     private Limelight3A limelight;
+    private AtomicInteger outtakeSpeed;
 
-    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, MotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo, Servo intakeServo) {
+    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, MotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo, Servo intakeServo, AtomicInteger outtakeSpeed) {
         this.intakeMotor = intakeMotor;
         this.upperIntakeMotor = upperIntakeMotor;
         this.outtakeMotor = outtakeMotor;
@@ -33,6 +35,7 @@ public class CommonCommands {
         this.launchServo = launchServo;
         this.turretServo = turretServo;
         this.intakeServo = intakeServo;
+        this.outtakeSpeed = outtakeSpeed;
     }
     
     public Command startIntake = Command.build()
@@ -43,9 +46,9 @@ public class CommonCommands {
             .setStart(() -> intakeMotor.setPower(0))
             .setDone(() -> true);
 
-    public Command startOuttake(double tps) {
+    public Command startOuttake(int tps) {
         return Command.build()
-                .setStart(() -> outtakeMotor.setVelocity(tps))
+                .setStart(() -> outtakeSpeed.set(tps))
                 .setDone(() -> true);
     }
 

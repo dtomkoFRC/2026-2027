@@ -41,6 +41,7 @@ public class TelemetryOpRed extends OpMode {
     Servo launchServo;
     Servo turretServo;
     Servo intakeServo;
+    Servo flowerServo1;
 
     //Sensor declarations
     Limelight3A limelight;
@@ -83,6 +84,7 @@ public class TelemetryOpRed extends OpMode {
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         turretServo = hardwareMap.get(Servo.class, "turretServo");
         intakeServo = hardwareMap.get(Servo.class, "intakeServo");
+        flowerServo1 = hardwareMap.get(Servo.class, "flowerServo1");
         colorSensor1 = hardwareMap.get(RevColorSensorV3.class, "colorSensor1");
         colorSensor2 = hardwareMap.get(RevColorSensorV3.class, "colorSensor2");
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
@@ -115,6 +117,7 @@ public class TelemetryOpRed extends OpMode {
     public void start() {
         timer.reset();
         follower.setPose(OpModeStorage.getPose());
+        flowerServo1.setPosition(0);
 
 //        for (Thread thread : threads) {
 //            thread.start();

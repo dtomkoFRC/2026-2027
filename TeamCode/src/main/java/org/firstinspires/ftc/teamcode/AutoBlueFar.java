@@ -28,6 +28,8 @@ import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.Poses;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 @Autonomous
 public class AutoBlueFar extends OpMode {
     //Motors
@@ -44,6 +46,7 @@ public class AutoBlueFar extends OpMode {
     private Poses poses;
     private CommonCommands commands;
     private HardwareConfig config;
+    private AtomicInteger outtakeSpeed = new AtomicInteger(0);
 
     private Command autoRoutine() {
         return sequential(
@@ -78,7 +81,7 @@ public class AutoBlueFar extends OpMode {
         config = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch, turretServo);
         config.applyConfig();
 
-        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo, intakeServo);
+        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo, intakeServo, outtakeSpeed);
     }
 
     @Override
@@ -90,6 +93,8 @@ public class AutoBlueFar extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+
+        outtakeMotor.setVelocity(outtakeSpeed.get());
     }
 
     @Override

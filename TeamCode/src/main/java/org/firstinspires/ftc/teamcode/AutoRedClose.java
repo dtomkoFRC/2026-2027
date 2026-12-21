@@ -30,6 +30,8 @@ import org.firstinspires.ftc.teamcode.backend.OpModeStorage;
 import org.firstinspires.ftc.teamcode.backend.Poses;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 @Autonomous
 public class AutoRedClose extends OpMode {
     //Motors
@@ -46,6 +48,7 @@ public class AutoRedClose extends OpMode {
     private Poses poses;
     private CommonCommands commands;
     private HardwareConfig config;
+    private AtomicInteger outtakeSpeed = new AtomicInteger(0);
 
     private Command autoRoutine() {
         return sequential(
@@ -82,12 +85,23 @@ public class AutoRedClose extends OpMode {
         config = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch, turretServo);
         config.applyConfig();
 
-        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo, intakeServo);
+        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo, intakeServo, outtakeSpeed);
     }
 
     @Override
     public void start() {
-        schedule(autoRoutine());
+        schedule(sequential(
+                commands.lockOuttakeServos(false),
+                commands.startOuttake(AUTO_CLOSE_VELOCITY),
+                waitMs(5000),
+                commands.startFiring(TIME_TO_FIRE_AUTO),
+                waitMs(TIME_TO_FIRE_AUTO),
+                commands.endFiring(),
+                commands.endOuttake,
+                follow(follower, poses.buildLine(RED_CLOSE_START, RED_SOUTH_CLOSE)),
+                follow(follower, poses.buildLine(RED_SOUTH_CLOSE, RED_WEST_WALL)),
+                follow(follower, poses.buildLine(RED_WEST_WALL, RED_PARK))
+        ));
     }
 
     @Override
@@ -95,7 +109,10 @@ public class AutoRedClose extends OpMode {
         follower.update();
         Scheduler.execute();
 
+        outtakeMotor.setVelocity(outtakeSpeed.get());
+
         telemetry.addData("FLYWHEEL_VEL", outtakeMotor.getVelocity());
+        telemetry.addData("FLYWHEEL_POWER", outtakeMotor.getRawPower());
         telemetry.update();
     }
 
