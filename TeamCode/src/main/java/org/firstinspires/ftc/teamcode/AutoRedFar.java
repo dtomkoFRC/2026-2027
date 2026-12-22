@@ -6,8 +6,15 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static com.pedropathing.ivy.pedro.PedroCommands.follow;
 
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_CLOSE_VELOCITY;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.AUTO_FAR_VELOCITY;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_FIRE_AUTO;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_INTAKE_AUTO;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_REV_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FAR_START;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FLOWER_CLEAR;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FLOWER_SAFE_SERVO_DISTANCE;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_NORTH;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_OPPOSITE_SIDE_CONNECTION;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_PARK;
 
 import com.pedropathing.follower.Follower;
@@ -16,7 +23,6 @@ import com.pedropathing.ivy.Scheduler;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.seattlesolvers.solverslib.hardware.motors.MotorEx;
 
@@ -38,6 +44,8 @@ public class AutoRedFar extends OpMode {
     private Servo launchServo;
     private Servo turretServo;
     private Servo intakeServo;
+    private Servo flowerServo1;
+    private Servo flowerServo2;
 
     //Variables
     private Follower follower;
@@ -48,14 +56,27 @@ public class AutoRedFar extends OpMode {
 
     private Command autoRoutine() {
         return sequential(
-                commands.lockOuttakeServos(true),
-                commands.startOuttake(AUTO_CLOSE_VELOCITY),
-                waitMs(5000),
-                commands.startFiring(TIME_TO_FIRE_AUTO),
+                commands.lockServos(true),
+                commands.startOuttake(AUTO_FAR_VELOCITY),
+                waitMs(TIME_TO_REV_AUTO),
+                commands.startFiring(),
                 waitMs(TIME_TO_FIRE_AUTO),
                 commands.endFiring(),
                 commands.endOuttake,
-                follow(follower, poses.buildLine(RED_FAR_START, RED_PARK))
+                follow(follower, poses.buildLine(RED_FAR_START, RED_FLOWER_SAFE_SERVO_DISTANCE)),
+                commands.lowerFlower(),
+                follow(follower, poses.buildLine(RED_FLOWER_SAFE_SERVO_DISTANCE, RED_FLOWER_CLEAR)),
+                commands.startIntake(),
+                waitMs(TIME_TO_INTAKE_AUTO),
+                commands.endIntake(),
+                commands.startOuttake(AUTO_CLOSE_VELOCITY),
+                follow(follower, poses.buildLine(RED_FLOWER_CLEAR, RED_FLOWER_SAFE_SERVO_DISTANCE)),
+                commands.raiseFlower(),
+                follow(follower, poses.buildCurve(RED_FLOWER_SAFE_SERVO_DISTANCE, RED_OPPOSITE_SIDE_CONNECTION, RED_NORTH)),
+                commands.startFiring(),
+                waitMs(TIME_TO_FIRE_AUTO),
+                commands.endFiring(),
+                commands.endOuttake
         );
     }
 
@@ -75,11 +96,13 @@ public class AutoRedFar extends OpMode {
         launchServo = hardwareMap.get(Servo.class, "launchServo");
         turretServo = hardwareMap.get(Servo.class, "turretServo");
         intakeServo = hardwareMap.get(Servo.class, "intakeServo");
+        flowerServo1 = hardwareMap.get(Servo.class, "flowerServo1");
+        flowerServo2 = hardwareMap.get(Servo.class, "flowerServo2");
 
         config = new HardwareConfig(upperIntakeMotor, outtakeMotor, outtakeLaunch, turretServo);
         config.applyConfig();
 
-        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo, intakeServo, outtakeSpeed);
+        commands = new CommonCommands(intakeMotor, upperIntakeMotor, outtakeMotor, outtakeLaunch, launchServo, turretServo, intakeServo, flowerServo1, flowerServo2, outtakeSpeed);
     }
 
     @Override

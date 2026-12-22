@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.backend;
 
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.FLOWER_SERVO_CLOSED;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.FLOWER_SERVO_OPEN;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_AUTO_START_FIRING;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.SERVO_RIGHT_FIRING;
@@ -24,10 +26,12 @@ public class CommonCommands {
     private Servo launchServo;
     private Servo turretServo;
     private Servo intakeServo;
+    private Servo flowerServo1;
+    private Servo flowerServo2;
     private Limelight3A limelight;
     private AtomicInteger outtakeSpeed;
 
-    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, MotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo, Servo intakeServo, AtomicInteger outtakeSpeed) {
+    public CommonCommands(DcMotor intakeMotor, DcMotor upperIntakeMotor, MotorEx outtakeMotor, DcMotor outtakeLaunch, Servo launchServo, Servo turretServo, Servo intakeServo, Servo flowerServo1, Servo flowerServo2, AtomicInteger outtakeSpeed) {
         this.intakeMotor = intakeMotor;
         this.upperIntakeMotor = upperIntakeMotor;
         this.outtakeMotor = outtakeMotor;
@@ -35,16 +39,10 @@ public class CommonCommands {
         this.launchServo = launchServo;
         this.turretServo = turretServo;
         this.intakeServo = intakeServo;
+        this.flowerServo1 = flowerServo1;
+        this.flowerServo2 = flowerServo2;
         this.outtakeSpeed = outtakeSpeed;
     }
-    
-    public Command startIntake = Command.build()
-            .setStart(() -> intakeMotor.setPower(1))
-            .setDone(() -> true);
-
-    public Command endIntake = Command.build()
-            .setStart(() -> intakeMotor.setPower(0))
-            .setDone(() -> true);
 
     public Command startOuttake(int tps) {
         return Command.build()
@@ -56,7 +54,7 @@ public class CommonCommands {
             .setStart(() -> outtakeMotor.setVelocity(0))
             .setDone(() -> true);
 
-    public Command startFiring(double ms) {
+    public Command startFiring() {
         return Command.build()
                 .setStart(() -> {
                     intakeMotor.setPower(1);
@@ -86,7 +84,7 @@ public class CommonCommands {
     }
 
     //Offset controls if the robot is firing straight on or not
-    public Command lockOuttakeServos(boolean offset) {
+    public Command lockServos(boolean offset) {
         return Command.build()
                 .setStart(() -> {
                     intakeServo.setPosition(INTAKE_SERVO_POS);
@@ -96,6 +94,44 @@ public class CommonCommands {
                     } else {
                         turretServo.setPosition(SERVO_RIGHT_FIRING);
                     }
+                    flowerServo1.setPosition(FLOWER_SERVO_CLOSED);
+                    flowerServo2.setPosition(FLOWER_SERVO_OPEN);
+                })
+                .setDone(() -> true);
+    }
+
+    public Command startIntake() {
+        return Command.build()
+                .setStart(() -> {
+                    intakeMotor.setPower(1);
+                    upperIntakeMotor.setPower(1);
+                })
+                .setDone(() -> true);
+    }
+
+    public Command endIntake() {
+        return Command.build()
+                .setStart(() -> {
+                    intakeMotor.setPower(0);
+                    upperIntakeMotor.setPower(0);
+                })
+                .setDone(() -> true);
+    }
+
+    public Command lowerFlower() {
+        return Command.build()
+                .setStart(() -> {
+                    flowerServo1.setPosition(FLOWER_SERVO_OPEN);
+                    flowerServo2.setPosition(FLOWER_SERVO_CLOSED);
+                })
+                .setDone(() -> true);
+    }
+
+    public Command raiseFlower() {
+        return Command.build()
+                .setStart(() -> {
+                    flowerServo1.setPosition(FLOWER_SERVO_CLOSED);
+                    flowerServo2.setPosition(FLOWER_SERVO_OPEN);
                 })
                 .setDone(() -> true);
     }

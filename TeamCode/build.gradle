@@ -39,3 +39,14 @@ dependencies {
     implementation "org.solverslib:core:0.3.6"
     implementation "org.solverslib:pedroPathing:0.3.6"
 }
+
+android {
+    sourceSets {
+        main {
+            java {
+                exclude 'org/firstinspires/ftc/teamcode/AutoBlueClose.java'
+                exclude 'org/firstinspires/ftc/teamcode/AutoRedClose.java'
+            }
+        }
+    }
+}
