@@ -22,4 +22,6 @@ public final class OpModeConstants {
 
     //Intake
     public static final double INTAKE_SERVO_POS = 0.33;
+    public static final double FLOWER_SERVO_OPEN = 0.3;
+    public static final double FLOWER_SERVO_CLOSED = 0.7;
 }

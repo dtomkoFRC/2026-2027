@@ -2,6 +2,8 @@ package org.firstinspires.ftc.teamcode;
 
 import static org.firstinspires.ftc.teamcode.backend.AllianceColor.RED;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.CLOSED_LAUNCH_POS;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.FLOWER_SERVO_CLOSED;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.FLOWER_SERVO_OPEN;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TELEOP_VELOCITY;
@@ -42,6 +44,7 @@ public class TelemetryOpRed extends OpMode {
     Servo turretServo;
     Servo intakeServo;
     Servo flowerServo1;
+    Servo flowerServo2;
 
     //Sensor declarations
     Limelight3A limelight;
@@ -64,6 +67,7 @@ public class TelemetryOpRed extends OpMode {
 //    private final Thread[] threads = new Thread[0];
     private final ElapsedTime timer = new ElapsedTime();
     double timeAtServoMoveMs = 0;
+    double timeAtFlowerMoveMs = 0;
 
     //Constants
     private final AllianceColor ALLIANCE = RED;
@@ -85,6 +89,7 @@ public class TelemetryOpRed extends OpMode {
         turretServo = hardwareMap.get(Servo.class, "turretServo");
         intakeServo = hardwareMap.get(Servo.class, "intakeServo");
         flowerServo1 = hardwareMap.get(Servo.class, "flowerServo1");
+        flowerServo2 = hardwareMap.get(Servo.class, "flowerServo2");
         colorSensor1 = hardwareMap.get(RevColorSensorV3.class, "colorSensor1");
         colorSensor2 = hardwareMap.get(RevColorSensorV3.class, "colorSensor2");
         limelight = hardwareMap.get(Limelight3A.class, "limelight");
@@ -117,8 +122,8 @@ public class TelemetryOpRed extends OpMode {
     public void start() {
         timer.reset();
         follower.setPose(OpModeStorage.getPose());
-        flowerServo1.setPosition(0);
-
+        flowerServo1.setPosition(FLOWER_SERVO_CLOSED);
+        flowerServo2.setPosition(FLOWER_SERVO_OPEN);
 //        for (Thread thread : threads) {
 //            thread.start();
 //        }
@@ -250,6 +255,17 @@ public class TelemetryOpRed extends OpMode {
                 follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_SOUTH));
             } else if (currentPose.y() > 95) {
                 follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_NORTH));
+            }
+        }
+
+        if (gamepad2.a && timer.milliseconds() >= timeAtFlowerMoveMs) {
+            timeAtFlowerMoveMs = timer.milliseconds() + 200;
+            if (flowerServo1.getPosition() == FLOWER_SERVO_CLOSED) {
+                flowerServo1.setPosition(FLOWER_SERVO_OPEN);
+                flowerServo2.setPosition(FLOWER_SERVO_CLOSED);
+            } else {
+                flowerServo1.setPosition(FLOWER_SERVO_CLOSED);
+                flowerServo2.setPosition(FLOWER_SERVO_OPEN);
             }
         }
 
