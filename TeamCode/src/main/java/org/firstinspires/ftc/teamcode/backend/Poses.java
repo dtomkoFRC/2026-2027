@@ -38,6 +38,8 @@ public final class Poses {
         poseMap.put(PoseEnums.RED_FLOWER_CLEAR, p.of(19, 49, 180));
         poseMap.put(PoseEnums.BLUE_FLOWER_SAFE_SERVO_DISTANCE, p.of(120, 82, 0));
         poseMap.put(PoseEnums.RED_FLOWER_SAFE_SERVO_DISTANCE, p.of(28, 49, 180));
+        poseMap.put(PoseEnums.BLUE_FLOWER_BALL_RELEASE_POSITION, p.of(127, 82, 0));
+        poseMap.put(PoseEnums.RED_FLOWER_BALL_RELEASE_POSITION, p.of(21, 49, 180));
 
         poseMap.put(PoseEnums.BLUE_NORTH_CLOSE, p.of(79, 103, 270));
         poseMap.put(PoseEnums.RED_SOUTH_CLOSE, p.of(72, 28, 90));

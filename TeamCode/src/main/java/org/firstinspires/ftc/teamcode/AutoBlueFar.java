@@ -11,6 +11,7 @@ import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_FIR
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_INTAKE_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_REV_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FAR_START;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FLOWER_BALL_RELEASE_POSITION;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FLOWER_CLEAR;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_FLOWER_SAFE_SERVO_DISTANCE;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.BLUE_OPPOSITE_SIDE_CONNECTION;
@@ -66,6 +67,12 @@ public class AutoBlueFar extends OpMode {
                 follow(follower, poses.buildLine(BLUE_FAR_START, BLUE_FLOWER_SAFE_SERVO_DISTANCE)),
                 commands.lowerFlower(),
                 follow(follower, poses.buildLine(BLUE_FLOWER_SAFE_SERVO_DISTANCE, BLUE_FLOWER_CLEAR)),
+                waitMs(500),
+                follow(follower, poses.buildLine(BLUE_FLOWER_CLEAR, BLUE_FLOWER_BALL_RELEASE_POSITION)),
+                follow(follower, poses.buildLine(BLUE_FLOWER_BALL_RELEASE_POSITION, BLUE_FLOWER_CLEAR)),
+                waitMs(500),
+                follow(follower, poses.buildLine(BLUE_FLOWER_CLEAR, BLUE_FLOWER_BALL_RELEASE_POSITION)),
+                follow(follower, poses.buildLine(BLUE_FLOWER_BALL_RELEASE_POSITION, BLUE_FLOWER_CLEAR)),
                 commands.startIntake(),
                 waitMs(TIME_TO_INTAKE_AUTO),
                 commands.endIntake(),

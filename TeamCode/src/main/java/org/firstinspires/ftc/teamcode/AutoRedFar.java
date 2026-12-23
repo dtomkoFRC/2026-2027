@@ -11,6 +11,7 @@ import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_FIR
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_INTAKE_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TIME_TO_REV_AUTO;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FAR_START;
+import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FLOWER_BALL_RELEASE_POSITION;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FLOWER_CLEAR;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_FLOWER_SAFE_SERVO_DISTANCE;
 import static org.firstinspires.ftc.teamcode.backend.PoseEnums.RED_NORTH;
@@ -66,6 +67,12 @@ public class AutoRedFar extends OpMode {
                 follow(follower, poses.buildLine(RED_FAR_START, RED_FLOWER_SAFE_SERVO_DISTANCE)),
                 commands.lowerFlower(),
                 follow(follower, poses.buildLine(RED_FLOWER_SAFE_SERVO_DISTANCE, RED_FLOWER_CLEAR)),
+                waitMs(500),
+                follow(follower, poses.buildLine(RED_FLOWER_CLEAR, RED_FLOWER_BALL_RELEASE_POSITION)),
+                follow(follower, poses.buildLine(RED_FLOWER_BALL_RELEASE_POSITION, RED_FLOWER_CLEAR)),
+                waitMs(500),
+                follow(follower, poses.buildLine(RED_FLOWER_CLEAR, RED_FLOWER_BALL_RELEASE_POSITION)),
+                follow(follower, poses.buildLine(RED_FLOWER_BALL_RELEASE_POSITION, RED_FLOWER_CLEAR)),
                 commands.startIntake(),
                 waitMs(TIME_TO_INTAKE_AUTO),
                 commands.endIntake(),

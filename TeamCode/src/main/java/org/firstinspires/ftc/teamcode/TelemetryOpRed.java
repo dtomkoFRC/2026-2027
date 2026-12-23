@@ -249,14 +249,14 @@ public class TelemetryOpRed extends OpMode {
 //        }
 
         //Movement Solver
-        if (gamepad1.dpad_down && !follower.following()) {
-            currentPose = follower.pose();
-            if (currentPose.y() < 33) {
-                follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_SOUTH));
-            } else if (currentPose.y() > 95) {
-                follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_NORTH));
-            }
-        }
+//        if (gamepad1.dpad_down && !follower.following()) {
+//            currentPose = follower.pose();
+//            if (currentPose.y() < 33) {
+//                follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_SOUTH));
+//            } else if (currentPose.y() > 95) {
+//                follower.follow(poses.buildLine(follower.pose(), PoseEnums.RED_NORTH));
+//            }
+//        }
 
         if (gamepad2.a && timer.milliseconds() >= timeAtFlowerMoveMs) {
             timeAtFlowerMoveMs = timer.milliseconds() + 200;
