@@ -104,7 +104,7 @@ public class TelemetryOpRed extends OpMode {
 
 //        Threads.setGamepads(gamepad1, gamepad2);
 
-        camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE);
+        camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE, gamepad2);
         camControl.init();
 
         revNotifier = new RevNotifierController(outtakeMotor, gamepad1, light1);

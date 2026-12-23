@@ -7,6 +7,7 @@ import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.FLOWER_SERV
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.INTAKE_SERVO_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.OPEN_LAUNCH_POS;
 import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.TELEOP_VELOCITY;
+import static org.firstinspires.ftc.teamcode.backend.OpModeConstants.VELOCITY_BOOST;
 
 import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
@@ -104,7 +105,7 @@ public class TelemetryOpBlue extends OpMode {
 
 //        Threads.setGamepads(gamepad1, gamepad2);
 
-        camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE);
+        camControl = new CameraTurretController(limelight, turretServo, follower, ALLIANCE, gamepad2);
         camControl.init();
 
         revNotifier = new RevNotifierController(outtakeMotor, gamepad1, light1);
@@ -174,7 +175,9 @@ public class TelemetryOpBlue extends OpMode {
 //        }
 
         //Outtake
-        if (gamepad1.y) {
+        if (gamepad1.y && gamepad2.dpad_up) {
+            outtakeMotor.setVelocity(TELEOP_VELOCITY + VELOCITY_BOOST);
+        } else if (gamepad1.y) {
             outtakeMotor.setVelocity(TELEOP_VELOCITY);
 //        } else if (gamepad1.x) {
 //            outtakeMotor.setVelocity(1500);

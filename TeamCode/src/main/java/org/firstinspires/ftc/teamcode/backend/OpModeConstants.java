@@ -12,6 +12,7 @@ public final class OpModeConstants {
     public static final int AUTO_CLOSE_VELOCITY = 1100;
     public static final int AUTO_FAR_VELOCITY = 1150;
     public static final int TELEOP_VELOCITY = 1100;
+    public static final int VELOCITY_BOOST = 100;
 //    public static final int AUTO_INCREASED_VELOCITY = 2200;
 
     //Camera & Turret
