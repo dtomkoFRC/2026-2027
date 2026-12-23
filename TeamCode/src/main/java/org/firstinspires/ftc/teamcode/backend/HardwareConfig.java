@@ -34,8 +34,8 @@ public final class HardwareConfig {
     final boolean colorSensor2Led = true;
 
     //PIDF configuration
-    private final double[] pidOuttakeArray = {1.56, 0, 0};
-    private final double [] svOuttakeArray = {0.1, 1.56};
+    private final double[] pidOuttakeArray = {1.86, 0, 0};
+    private final double [] svOuttakeArray = {0.1, 1.638};
 
     //TeleOp constructor that uses color sensors
     public HardwareConfig(DcMotor upperIntakeMotor, MotorEx outtakeMotor, DcMotor outtakeLaunch, Servo turretServo, RevColorSensorV3 colorSensor1, RevColorSensorV3 colorSensor2) {
